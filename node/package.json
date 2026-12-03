@@ -1,0 +1,16 @@
+{
+  "name": "kaisha-name",
+  "version": "0.1.0",
+  "description": "日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "repository": { "type": "git", "url": "git+https://github.com/kurashina-design/kaisha-name.git", "directory": "node" },
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').copyFileSync('../spec/rules.tsv','dist/rules.tsv')\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3" }
+}

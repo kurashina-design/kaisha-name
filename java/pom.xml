@@ -1,0 +1,35 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>jp.kurashina</groupId>
+  <artifactId>kaisha-name</artifactId>
+  <version>0.1.0</version>
+  <name>kaisha-name</name>
+  <description>Japanese company name normalization and corporate type extraction</description>
+  <url>https://github.com/kurashina-design/kaisha-name</url>
+  <scm>
+    <connection>scm:git:https://github.com/kurashina-design/kaisha-name.git</connection>
+    <url>https://github.com/kurashina-design/kaisha-name</url>
+  </scm>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
+  </properties>
+  <build>
+    <resources>
+      <resource>
+        <directory>${project.basedir}/../spec</directory>
+        <targetPath>jp/kurashina/kaishaname</targetPath>
+        <includes><include>rules.tsv</include></includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,60 @@
+import { readFileSync } from "node:fs";
+
+export type Position = "prefix" | "suffix" | "none" | "ambiguous";
+
+export interface Result {
+  readonly original: string;
+  readonly normalized: string;
+  readonly corporateType: string | null;
+  readonly baseName: string;
+  readonly position: Position;
+}
+
+const rules = readFileSync(new URL("./rules.tsv", import.meta.url), "utf8")
+  .trimEnd()
+  .split(/\r?\n/)
+  .map((line) => {
+    const [surface, display, corporateType = display] = line.split("\t");
+    return { surface, display, corporateType };
+  })
+  .sort((left, right) => right.surface.length - left.surface.length);
+
+const boundarySpace = /^[\u0009-\u000D \u3000]$/;
+
+function trimBoundary(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && boundarySpace.test(value[start])) start++;
+  while (end > start && boundarySpace.test(value[end - 1])) end--;
+  return value.slice(start, end);
+}
+
+export function analyze(original: string): Result {
+  if (typeof original !== "string") {
+    throw new TypeError("Company name must be a string");
+  }
+
+  const name = trimBoundary(original);
+  const prefix = rules.find(({ surface }) => name.startsWith(surface));
+  if (prefix?.surface === name) {
+    return { original, normalized: prefix.display, corporateType: prefix.corporateType,
+      baseName: "", position: "prefix" };
+  }
+
+  const suffix = rules.find(({ surface }) => name.endsWith(surface));
+  const match = prefix ?? suffix;
+  if (!match || (prefix && suffix)) {
+    return { original, normalized: name, corporateType: null, baseName: name,
+      position: prefix ? "ambiguous" : "none" };
+  }
+  const baseName = trimBoundary(prefix
+    ? name.slice(match.surface.length)
+    : name.slice(0, -match.surface.length));
+  return {
+    original,
+    normalized: prefix ? match.display + baseName : baseName + match.display,
+    corporateType: match.corporateType,
+    baseName,
+    position: prefix ? "prefix" : "suffix",
+  };
+}

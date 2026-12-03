@@ -1,0 +1,18 @@
+# macOS and local IDE settings
+.DS_Store
+.idea/
+
+# Java build output
+target/
+
+# Node.js dependencies and distribution
+node_modules/
+dist/
+*.tgz
+
+# Python environments and build output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/

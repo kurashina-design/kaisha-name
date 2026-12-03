@@ -1,0 +1,191 @@
+[
+  {
+    "original": "（株） 青葉商事",
+    "normalized": "株式会社青葉商事",
+    "corporateType": "株式会社",
+    "baseName": "青葉商事",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社青葉商事",
+    "normalized": "株式会社青葉商事",
+    "corporateType": "株式会社",
+    "baseName": "青葉商事",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉商事（株）",
+    "normalized": "青葉商事株式会社",
+    "corporateType": "株式会社",
+    "baseName": "青葉商事",
+    "position": "suffix"
+  },
+  {
+    "original": "青葉商事 \t(株)",
+    "normalized": "青葉商事株式会社",
+    "corporateType": "株式会社",
+    "baseName": "青葉商事",
+    "position": "suffix"
+  },
+  {
+    "original": "㍿青葉",
+    "normalized": "株式会社青葉",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉㏍",
+    "normalized": "青葉株式会社",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "position": "suffix"
+  },
+  {
+    "original": "医療法人社団 青葉会",
+    "normalized": "医療法人社団青葉会",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉会　地方独立行政法人",
+    "normalized": "青葉会地方独立行政法人",
+    "corporateType": "地方独立行政法人",
+    "baseName": "青葉会",
+    "position": "suffix"
+  },
+  {
+    "original": "青葉（株）商事",
+    "normalized": "青葉（株）商事",
+    "corporateType": null,
+    "baseName": "青葉（株）商事",
+    "position": "none"
+  },
+  {
+    "original": "（株）青葉（同）",
+    "normalized": "（株）青葉（同）",
+    "corporateType": null,
+    "baseName": "（株）青葉（同）",
+    "position": "ambiguous"
+  },
+  {
+    "original": "（株）青葉（株）",
+    "normalized": "（株）青葉（株）",
+    "corporateType": null,
+    "baseName": "（株）青葉（株）",
+    "position": "ambiguous"
+  },
+  {
+    "original": "　学校法人 \t青葉  Ａ&B　学園　\n",
+    "normalized": "学校法人青葉  Ａ&B　学園",
+    "corporateType": "学校法人",
+    "baseName": "青葉  Ａ&B　学園",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉 一般社団法人",
+    "normalized": "青葉一般社団法人",
+    "corporateType": "一般社団法人",
+    "baseName": "青葉",
+    "position": "suffix"
+  },
+  {
+    "original": "　医療法人社団　",
+    "normalized": "医療法人社団",
+    "corporateType": "医療法人社団",
+    "baseName": "",
+    "position": "prefix"
+  },
+  {
+    "original": "(同)",
+    "normalized": "合同会社",
+    "corporateType": "合同会社",
+    "baseName": "",
+    "position": "prefix"
+  },
+  {
+    "original": "NPO法人 青葉",
+    "normalized": "NPO法人青葉",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "",
+    "normalized": "",
+    "corporateType": null,
+    "baseName": "",
+    "position": "none"
+  },
+  {
+    "original": "　  \t\r\n",
+    "normalized": "",
+    "corporateType": null,
+    "baseName": "",
+    "position": "none"
+  },
+  {
+    "original": "　青葉　",
+    "normalized": "青葉",
+    "corporateType": null,
+    "baseName": "青葉",
+    "position": "none"
+  },
+  {
+    "original": " （株）青葉",
+    "normalized": " （株）青葉",
+    "corporateType": null,
+    "baseName": " （株）青葉",
+    "position": "none"
+  },
+  {
+    "original": "青葉🌱（有）",
+    "normalized": "青葉🌱有限会社",
+    "corporateType": "有限会社",
+    "baseName": "青葉🌱",
+    "position": "suffix"
+  },
+  {
+    "original": "青葉（株） \u2028",
+    "normalized": "青葉（株） \u2028",
+    "corporateType": null,
+    "baseName": "青葉（株） \u2028",
+    "position": "none"
+  },
+  {
+    "original": "ＮＰＯ法人 青葉",
+    "normalized": "ＮＰＯ法人青葉",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "ＮＰＯ法人",
+    "normalized": "ＮＰＯ法人",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社 Blue Field",
+    "normalized": "株式会社Blue Field",
+    "corporateType": "株式会社",
+    "baseName": "Blue Field",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社 藤井商店",
+    "normalized": "株式会社藤井商店",
+    "corporateType": "株式会社",
+    "baseName": "藤井商店",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社　 \t藤井商店",
+    "normalized": "株式会社藤井商店",
+    "corporateType": "株式会社",
+    "baseName": "藤井商店",
+    "position": "prefix"
+  }
+]
