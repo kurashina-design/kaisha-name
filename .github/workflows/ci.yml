@@ -25,7 +25,7 @@ jobs:
       - run: mvn -B -f java/pom.xml verify
       - run: |
           "$TEST_JAVA" -version
-          python3 tests/check.py java java/target/kaisha-name-0.1.0.jar --java "$TEST_JAVA"
+          python3 tests/check.py java "java/target/kaisha-name-$(python3 tests/check_version.py).jar" --java "$TEST_JAVA"
 
   node:
     runs-on: ubuntu-latest
@@ -43,7 +43,7 @@ jobs:
         run: |
           npm ci
           npm pack
-      - run: python3 tests/check.py node node/kaisha-name-0.1.0.tgz
+      - run: python3 tests/check.py node "node/kaisha-name-$(python3 tests/check_version.py).tgz"
 
   python:
     runs-on: ubuntu-latest
@@ -55,6 +55,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.runtime }}
+      - run: python tests/check_version.py
       - run: |
           python -m pip wheel --no-deps ./python -w dist
           python -m pip install --no-deps dist/*.whl

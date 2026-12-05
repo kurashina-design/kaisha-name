@@ -81,6 +81,15 @@ python3 -m venv .venv
 .venv/bin/python tests/check.py python
 ```
 
+## リリース
+
+1. `node/package.json`、`python/pyproject.toml`、`java/pom.xml` のバージョンを同じ番号に上げる。`python3 tests/check_version.py` で揃っていることを確かめる。
+2. main に push し、CI が成功することを確かめる。
+3. `v` を付けたタグ（例 `v0.1.0`）を push する。[Release](.github/workflows/release.yml) が3言語の配布物を作って最低対応バージョンで検証し、`release` 環境の承認の後に npm・PyPI・Maven Central へ公開する。
+4. Maven Central は検証済みのデプロイを [Central Portal](https://central.sonatype.com/) で手動で公開する。
+
+npm と PyPI は Trusted Publishing を使うため、トークンを保存しません。Maven Central のトークンと署名鍵は `release` 環境のシークレットに置きます。
+
 ## バージョン
 
 Java・Node.js・Python の3つのパッケージは、同じバージョン番号で公開します。番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。
