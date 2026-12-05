@@ -16,3 +16,10 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 build/
+
+# Website (site/) dependencies and generated files
+/site/node_modules/
+/site/.nuxt/
+/site/.output/
+/site/.data/
+/site/dist

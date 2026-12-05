@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "examples": "Examples",
+    "github": "GitHub repository",
+    "language": "日本語",
+    "languageLabel": "Switch to Japanese"
+  },
+  "hero": {
+    "badge": "Open source by Kurashina Design · Apache-2.0",
+    "title": "Tidy Japanese company names",
+    "description": "Turn （株） 青葉商事, ㈱青葉商事 and 青葉商事(株） into one clean form and pull out the legal entity type: 株式会社, 合同会社, 医療法人, 一般社団法人 and more. Same results in Node.js, Python and Java, all offline.",
+    "examples": "Browse the examples",
+    "start": "Get started",
+    "demoTitle": "Analyze as you type",
+    "demoPlaceholder": "A company or organization name",
+    "positionHint": {
+      "prefix": "The entity type is at the start (前株). It is expanded and kept at the start.",
+      "suffix": "The entity type is at the end (後株). It is expanded and kept at the end.",
+      "none": "No entity type at the start or end. Only the outer whitespace is trimmed.",
+      "ambiguous": "Entity types at both ends. The name is left as it is, for a person to check."
+    }
+  },
+  "stats": {
+    "types": "entity types",
+    "surfaces": "recognized spellings",
+    "languages": "languages, same results",
+    "cases": "shared test cases"
+  },
+  "features": {
+    "title": "What it does",
+    "position": {
+      "title": "Keeps 前株 and 後株",
+      "description": "株式会社青葉 and 青葉株式会社 are different registered names. The entity type stays where it was."
+    },
+    "abbreviations": {
+      "title": "Abbreviations and brackets",
+      "description": "（株）, (株), （株) and ㈱ all become 株式会社, and (一社), (医) or (特非) become their full names."
+    },
+    "longest": {
+      "title": "Longest match wins",
+      "description": "医療法人社団 is recognized as a whole instead of stopping at 医療法人."
+    },
+    "ambiguity": {
+      "title": "Honest about ambiguity",
+      "description": "When both ends look like an entity type, the result says ambiguous and changes nothing."
+    },
+    "body": {
+      "title": "Leaves the name alone",
+      "description": "Only the entity type and the spaces around it change. Spaces, symbols and widths inside the name stay."
+    },
+    "languages": {
+      "title": "Node.js, Python and Java",
+      "description": "Three small libraries share one rule file and one test suite. No dependencies, no network."
+    }
+  },
+  "home": {
+    "examples": {
+      "title": "Examples for real data",
+      "description": "Every example runs on this page with its full source. Next to each demo, the values the library returned update live.",
+      "link": "All examples",
+      "count": "{count} examples"
+    }
+  },
+  "install": {
+    "title": "Install",
+    "notYet": "Version 0.1.0 is being prepared for npm, PyPI and Maven Central."
+  },
+  "brand": {
+    "title": "An open source project by Kurashina Design",
+    "description": "kaisha-name is designed, built and maintained by Kurashina Design and published as open source under the Apache License 2.0.",
+    "link": "Kurashina Design on GitHub"
+  },
+  "examples": {
+    "title": "Examples",
+    "description": "Live demos with their full source. Each one runs the library in your browser.",
+    "tryIt": "Try it",
+    "source": "Source",
+    "categories": {
+      "cleanup": "Cleaning up data",
+      "reference": "Reference"
+    },
+    "categoryDescriptions": {
+      "cleanup": "CSV imports, customer masters and invoices.",
+      "reference": "Every entity type and spelling the library knows."
+    }
+  },
+  "demo": {
+    "state": "Values, live"
+  },
+  "docs": {
+    "toc": "On this page"
+  },
+  "footer": {
+    "by": "An open source project by",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design) · Apache-2.0",
+    "builtWith": "Built with {nuxt}, {ui} and {content}."
+  },
+  "notFound": "Page not found"
+}

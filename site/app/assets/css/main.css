@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "../../../content/**/*";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+:lang(ja) {
+  line-break: strict;
+}
+
+/* Break Japanese headings between phrases, not inside a word. */
+:lang(ja) :is(h1, h2) {
+  word-break: auto-phrase;
+}
+
+/* Keep the label column of documentation tables readable on narrow screens. */
+main table th:first-child,
+main table td:first-child {
+  min-width: 7rem;
+}
+
+/* A value in the live values panel that just changed. */
+@keyframes demo-changed {
+  from {
+    background-color: color-mix(in oklab, var(--ui-primary) 25%, transparent);
+  }
+  to {
+    background-color: color-mix(in oklab, var(--ui-bg-elevated) 60%, transparent);
+  }
+}
+.demo-changed {
+  animation: demo-changed 1.2s ease-out;
+}
+
+/* The faint grid behind the hero. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--ui-border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ui-border) 70%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}

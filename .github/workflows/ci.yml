@@ -59,3 +59,21 @@ jobs:
           python -m pip wheel --no-deps ./python -w dist
           python -m pip install --no-deps dist/*.whl
           python tests/check.py python
+
+  site:
+    # The Pages workflow is skipped while the repository is private, so build the site here too.
+    name: Website build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Type-check and generate the static site
+        working-directory: site
+        run: |
+          npm ci
+          npx nuxt typecheck
+          npx nuxt generate

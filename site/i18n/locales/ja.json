@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "docs": "ドキュメント",
+    "examples": "使用例",
+    "github": "GitHub リポジトリ",
+    "language": "English",
+    "languageLabel": "英語に切り替える"
+  },
+  "hero": {
+    "badge": "Kurashina Design のオープンソース · Apache-2.0",
+    "title": "会社名の表記ゆれを整える",
+    "description": "（株） 青葉商事、㈱青葉商事、青葉商事(株） を1つの表記に整え、株式会社・合同会社・医療法人・一般社団法人などの法人格を取り出します。Node.js・Python・Java で同じ結果を返し、処理はローカルで完結します。",
+    "examples": "使用例を見る",
+    "start": "はじめる",
+    "demoTitle": "入力するとすぐに判定",
+    "demoPlaceholder": "会社名・法人名",
+    "positionHint": {
+      "prefix": "法人格が先頭にあります（前株）。正式名に展開し、先頭に残します。",
+      "suffix": "法人格が末尾にあります（後株）。正式名に展開し、末尾に残します。",
+      "none": "先頭にも末尾にも法人格がありません。前後の空白だけを取り除きます。",
+      "ambiguous": "両端に法人格らしい表記があります。人が確かめられるように、そのまま返します。"
+    }
+  },
+  "stats": {
+    "types": "法人格",
+    "surfaces": "認識する表記",
+    "languages": "言語で同じ結果",
+    "cases": "共通テストケース"
+  },
+  "features": {
+    "title": "できること",
+    "position": {
+      "title": "前株・後株を保つ",
+      "description": "株式会社青葉と青葉株式会社は別の商号です。法人格の位置は変えません。"
+    },
+    "abbreviations": {
+      "title": "略称と括弧のゆれ",
+      "description": "（株）、(株)、（株)、㈱ はすべて株式会社に。(一社)、(医)、(特非) なども正式名に展開します。"
+    },
+    "longest": {
+      "title": "最長一致",
+      "description": "医療法人社団は、医療法人で止まらずに全体を法人格として認識します。"
+    },
+    "ambiguity": {
+      "title": "曖昧なら変えない",
+      "description": "両端に法人格らしい表記があれば ambiguous を返し、何も変えません。"
+    },
+    "body": {
+      "title": "名前本体はそのまま",
+      "description": "変えるのは法人格とその前後の空白だけ。名前の中の空白、記号、全角・半角は保ちます。"
+    },
+    "languages": {
+      "title": "Node.js・Python・Java",
+      "description": "3つの小さなライブラリが、1つのルールファイルと1つのテストを共有します。依存なし、通信なし。"
+    }
+  },
+  "home": {
+    "examples": {
+      "title": "実データのための使用例",
+      "description": "どの使用例もこのページで動き、ソースをすべて載せています。デモの横には、ライブラリが返した値がその場で表示されます。",
+      "link": "使用例の一覧",
+      "count": "{count} 件"
+    }
+  },
+  "install": {
+    "title": "インストール",
+    "notYet": "0.1.0 を npm、PyPI、Maven Central に公開する準備をしています。"
+  },
+  "brand": {
+    "title": "Kurashina Design のオープンソース",
+    "description": "kaisha-name は Kurashina Design が設計・開発・保守し、Apache License 2.0 のオープンソースとして公開しています。",
+    "link": "GitHub の Kurashina Design"
+  },
+  "examples": {
+    "title": "使用例",
+    "description": "ソース付きで動くデモです。どれもブラウザの中でライブラリを実行します。",
+    "tryIt": "試す",
+    "source": "ソース",
+    "categories": {
+      "cleanup": "データの整理",
+      "reference": "リファレンス"
+    },
+    "categoryDescriptions": {
+      "cleanup": "CSV の取り込み、取引先マスター、請求書。",
+      "reference": "ライブラリが認識する法人格と表記の一覧。"
+    }
+  },
+  "demo": {
+    "state": "その場の値"
+  },
+  "docs": {
+    "toc": "このページの内容"
+  },
+  "footer": {
+    "by": "オープンソースプロジェクト by",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design) · Apache-2.0",
+    "builtWith": "{nuxt}、{ui}、{content} で作っています。"
+  },
+  "notFound": "ページが見つかりません"
+}
