@@ -44,6 +44,13 @@ public final class KaishaName {
         public Position getPosition() { return position; }
     }
 
+    /**
+     * Detects the corporate type at the start or end of a name and normalizes the name.
+     *
+     * @param original the company name to analyze
+     * @return the original input and the analysis result
+     * @throws NullPointerException if {@code original} is null
+     */
     public static Result analyze(String original) {
         Objects.requireNonNull(original, "Company name must be a string");
         String name = trimBoundary(original);

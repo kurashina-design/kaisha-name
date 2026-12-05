@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "spec/rules.tsv"
+LEGAL = ("LICENSE", "NOTICE")
 CASES = json.loads((ROOT / "tests/cases.json").read_text(encoding="utf-8"))
 FIELDS = ("original", "normalized", "corporateType", "baseName", "position")
 
@@ -24,11 +25,17 @@ def verify(results):
 
 
 def check_python():
+    from importlib.metadata import distribution
     from importlib.resources import files
     from kaisha_name import analyze
 
     if files("kaisha_name").joinpath("rules.tsv").read_bytes() != RULES.read_bytes():
         raise AssertionError("Installed Python rules differ from shared rules")
+    for name in LEGAL:
+        if (ROOT / "python" / name).read_bytes() != (ROOT / name).read_bytes():
+            raise AssertionError(f"python/{name} differs from {name}")
+        if distribution("kaisha-name").read_text(f"licenses/{name}") != (ROOT / name).read_text(encoding="utf-8"):
+            raise AssertionError(f"Python wheel {name} differs from {name}")
     results = []
     for case in CASES:
         result = analyze(case["original"])
@@ -49,10 +56,14 @@ def check_node(tarball):
     program = """
 import { deepStrictEqual, throws } from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { analyze } from 'kaisha-name';
-const [fixtures, rules] = process.argv.slice(1);
+const [fixtures, rules, root] = process.argv.slice(1);
 const resource = new URL('rules.tsv', import.meta.resolve('kaisha-name'));
 deepStrictEqual(readFileSync(resource), readFileSync(rules));
+for (const name of ['LICENSE', 'NOTICE']) {
+  deepStrictEqual(readFileSync(new URL(name, resource)), readFileSync(join(root, name)));
+}
 const cases = JSON.parse(readFileSync(fixtures, 'utf8'));
 for (const expected of cases) deepStrictEqual(analyze(expected.original), expected);
 for (const invalid of [null, undefined, 1, true, [], {}, new String('青葉')]) {
@@ -66,7 +77,7 @@ for (const invalid of [null, undefined, 1, true, [], {}, new String('青葉')]) 
         ], cwd=directory, check=True)
         subprocess.run([
             "node", "--input-type=module", "-e", program,
-            str(ROOT / "tests/cases.json"), str(RULES),
+            str(ROOT / "tests/cases.json"), str(RULES), str(ROOT),
         ], cwd=directory, check=True)
 
 
@@ -75,6 +86,9 @@ def check_java(jar, java):
     with ZipFile(jar) as archive:
         if archive.read("jp/kurashina/kaishaname/rules.tsv") != RULES.read_bytes():
             raise AssertionError("Packaged Java rules differ from shared rules")
+        for name in LEGAL:
+            if archive.read(f"META-INF/{name}") != (ROOT / name).read_bytes():
+                raise AssertionError(f"Packaged Java {name} differs from {name}")
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run([
             "javac", "-encoding", "UTF-8", "--release", "8", "-cp", str(jar),

@@ -1,0 +1,23 @@
+# kaisha-name
+
+日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ。
+
+株式会社・合同会社のほか、学校法人、医療法人、一般社団法人などを扱います。`（株）`、`㈱`、`(一社)`、`(医)`、`(特非)` などの略称は正式な法人格に展開します。括弧は全角・半角とその混在に対応します。処理はローカルで完結します。
+
+```sh
+npm install kaisha-name
+```
+
+```typescript
+import { analyze } from "kaisha-name";
+
+const result = analyze("青葉商事（株）");
+// { original: "青葉商事（株）", normalized: "青葉商事株式会社",
+//   corporateType: "株式会社", baseName: "青葉商事", position: "suffix" }
+```
+
+`position` は `prefix`、`suffix`、`none`、`ambiguous` のいずれかです。文字列以外を渡すと `TypeError` を投げます。Node.js 22 以降に対応します。
+
+変換仕様、Java 版と Python 版は [GitHub リポジトリ](https://github.com/kurashina-design/kaisha-name) を参照してください。
+
+Apache License 2.0

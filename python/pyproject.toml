@@ -1,15 +1,28 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "kaisha-name"
 version = "0.1.0"
 description = "日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
+authors = [{ name = "Tomohiro Kaneda (Kurashina Design)", email = "oss@kurashina.jp" }]
+keywords = ["japan", "japanese", "company-name", "corporate-name", "normalize"]
+classifiers = [
+    "Natural Language :: Japanese",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
 
 [project.urls]
-Repository = "https://github.com/kurashina-design/kaisha-name"
+Homepage = "https://github.com/kurashina-design/kaisha-name"
+Documentation = "https://github.com/kurashina-design/kaisha-name/blob/main/spec/normalization.md"
+Source = "https://github.com/kurashina-design/kaisha-name/tree/main/python"
+Issues = "https://github.com/kurashina-design/kaisha-name/issues"
 
 [tool.setuptools.package-data]
-kaisha_name = ["rules.tsv"]
+kaisha_name = ["rules.tsv", "py.typed"]
