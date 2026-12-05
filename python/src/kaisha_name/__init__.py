@@ -29,12 +29,53 @@ _RULES = sorted(
 )
 
 
+# 商号の中で単語の区切りに空白を使えるのは、ローマ字の単語の間だけ（法務省の案内）。
+_ROMAJI_SYMBOLS = "&'’,-‐.・＆＇，－．･"
+
+
+def _is_romaji(char: str) -> bool:
+    return ("A" <= char <= "Z" or "a" <= char <= "z" or "0" <= char <= "9"
+            or "Ａ" <= char <= "Ｚ" or "ａ" <= char <= "ｚ" or "０" <= char <= "９"
+            or char in _ROMAJI_SYMBOLS)
+
+
+def _split_trailing(body: str) -> tuple[str, str | None]:
+    """前株の法人格に続く部分を、ローマ字の単語の間ではない最初の空白で分ける。"""
+    index = 0
+    while index < len(body):
+        if body[index] not in _BOUNDARY_SPACE:
+            index += 1
+            continue
+        end = index
+        while end < len(body) and body[end] in _BOUNDARY_SPACE:
+            end += 1
+        if not (_is_romaji(body[index - 1]) and _is_romaji(body[end])):
+            return body[:index], body[end:]
+        index = end
+    return body, None
+
+
+def _find_inner(name: str) -> list[tuple[int, tuple[str, str, str]]]:
+    """名前の途中にある法人格を、左から最長一致で重ならないように探す。"""
+    found = []
+    index = 0
+    while index < len(name):
+        rule = next((rule for rule in _RULES if name.startswith(rule[0], index)), None)
+        if rule:
+            found.append((index, rule))
+            index += len(rule[0])
+        else:
+            index += 1
+    return found
+
+
 @dataclass(frozen=True, slots=True)
 class Result:
     original: str
     normalized: str
     corporate_type: str | None
     base_name: str
+    trailing: str | None
     position: Position
 
 
@@ -46,17 +87,28 @@ def analyze(original: str) -> Result:
     name = original.strip(_BOUNDARY_SPACE)
     prefix = next((rule for rule in _RULES if name.startswith(rule[0])), None)
     if prefix and prefix[0] == name:
-        return Result(original, prefix[1], prefix[2], "", "prefix")
+        return Result(original, prefix[1], prefix[2], "", None, "prefix")
 
     suffix = next((rule for rule in _RULES if name.endswith(rule[0])), None)
     if prefix and suffix:
-        return Result(original, name, None, name, "ambiguous")
+        return Result(original, name, None, name, None, "ambiguous")
     if prefix:
         surface, display, corporate_type = prefix
-        base_name = name[len(surface):].strip(_BOUNDARY_SPACE)
-        return Result(original, display + base_name, corporate_type, base_name, "prefix")
+        body = name[len(surface):].lstrip(_BOUNDARY_SPACE)
+        base_name, trailing = _split_trailing(body)
+        return Result(original, display + body, corporate_type, base_name, trailing, "prefix")
     if suffix:
         surface, display, corporate_type = suffix
-        base_name = name[:-len(surface)].strip(_BOUNDARY_SPACE)
-        return Result(original, base_name + display, corporate_type, base_name, "suffix")
-    return Result(original, name, None, name, "none")
+        base_name = name[:-len(surface)].rstrip(_BOUNDARY_SPACE)
+        return Result(original, base_name + display, corporate_type, base_name, None, "suffix")
+
+    inner = _find_inner(name)
+    if len(inner) == 1:
+        index, (surface, display, corporate_type) = inner[0]
+        base_name = name[:index].rstrip(_BOUNDARY_SPACE)
+        rest = name[index + len(surface):]
+        return Result(original, base_name + display + rest, corporate_type, base_name,
+                      rest.lstrip(_BOUNDARY_SPACE), "suffix")
+    if inner:
+        return Result(original, name, None, name, None, "ambiguous")
+    return Result(original, name, None, name, None, "none")

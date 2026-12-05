@@ -9,12 +9,13 @@ uses: [position, baseName]
 
 ## How it works
 
-A result is clear when an entity type was found at exactly one end and a name remains:
+A result is clear when all of these hold:
 
 - `position` is `prefix` or `suffix`,
-- `baseName` is not empty.
+- `baseName` is not empty,
+- `trailing` is `null`.
 
-Everything else goes to a person: `none` (no entity type, or one in the middle of the name), `ambiguous` (entity types at both ends) and an entity type alone such as `株式会社`.
+Everything else goes to a person: `none` (no entity type), `ambiguous` (more than one entity type), an entity type alone such as `株式会社`, and a name followed by more text such as `小林建設株式会社介護サポート九州`. A non-null `trailing` means the trade name was split by the [rules](/docs/rules), which involves inference.
 
 ## In each language
 
@@ -24,10 +25,10 @@ Everything else goes to a person: `none` (no entity type, or one in the middle o
 import { analyze } from "kaisha-name";
 
 function needsReview(r) {
-  return r.position === "none" || r.position === "ambiguous" || r.baseName === "";
+  return r.position === "none" || r.position === "ambiguous" || r.baseName === "" || r.trailing !== null;
 }
 
-for (const name of ["株式会社 青葉商事", "青葉（株）商事", "（株）青葉（同）", "株式会社"]) {
+for (const name of ["株式会社 青葉商事", "小林建設株式会社介護サポート九州", "（株）青葉（同）", "株式会社"]) {
   const r = analyze(name);
   console.log(needsReview(r) ? "review" : "accept", r.normalized);
 }
@@ -38,10 +39,10 @@ from kaisha_name import analyze
 
 
 def needs_review(r):
-    return r.position in ("none", "ambiguous") or r.base_name == ""
+    return r.position in ("none", "ambiguous") or r.base_name == "" or r.trailing is not None
 
 
-for name in ["株式会社 青葉商事", "青葉（株）商事", "（株）青葉（同）", "株式会社"]:
+for name in ["株式会社 青葉商事", "小林建設株式会社介護サポート九州", "（株）青葉（同）", "株式会社"]:
     r = analyze(name)
     print("review" if needs_review(r) else "accept", r.normalized)
 ```
@@ -53,11 +54,12 @@ import java.util.Arrays;
 
 public class Review {
   static boolean needsReview(KaishaName.Result r) {
-    return r.getPosition() == Position.NONE || r.getPosition() == Position.AMBIGUOUS || r.getBaseName().isEmpty();
+    return r.getPosition() == Position.NONE || r.getPosition() == Position.AMBIGUOUS || r.getBaseName().isEmpty()
+        || r.getTrailing() != null;
   }
 
   public static void main(String[] args) {
-    for (String name : Arrays.asList("株式会社 青葉商事", "青葉（株）商事", "（株）青葉（同）", "株式会社")) {
+    for (String name : Arrays.asList("株式会社 青葉商事", "小林建設株式会社介護サポート九州", "（株）青葉（同）", "株式会社")) {
       KaishaName.Result r = KaishaName.analyze(name);
       System.out.println((needsReview(r) ? "review" : "accept") + " " + r.getNormalized());
     }
@@ -71,7 +73,7 @@ Output:
 
 ```text
 accept 株式会社青葉商事
-review 青葉（株）商事
+review 小林建設株式会社介護サポート九州
 review （株）青葉（同）
 review 株式会社
 ```

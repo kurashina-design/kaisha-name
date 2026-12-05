@@ -16,10 +16,11 @@
     "demoPlaceholder": "A company or organization name",
     "positionHint": {
       "prefix": "The entity type is at the start (前株). It is expanded and kept at the start.",
-      "suffix": "The entity type is at the end (後株). It is expanded and kept at the end.",
-      "none": "No entity type at the start or end. Only the outer whitespace is trimmed.",
-      "ambiguous": "Entity types at both ends. The name is left as it is, for a person to check."
-    }
+      "suffix": "The entity type ends the trade name (後株). It is expanded and kept after the name.",
+      "none": "No entity type found. Only the outer whitespace is trimmed.",
+      "ambiguous": "More than one entity type. The name is left as it is, for a person to check."
+    },
+    "trailingHint": "The text after the trade name is returned as trailing, often an office or branch name."
   },
   "stats": {
     "types": "entity types",
@@ -43,11 +44,11 @@
     },
     "ambiguity": {
       "title": "Honest about ambiguity",
-      "description": "When both ends look like an entity type, the result says ambiguous and changes nothing."
+      "description": "When more than one spelling looks like an entity type, the result says ambiguous and changes nothing."
     },
     "body": {
       "title": "Leaves the name alone",
-      "description": "Only the entity type and the spaces around it change. Spaces, symbols and widths inside the name stay."
+      "description": "Only the entity type and the spaces around it change. Office names after the trade name come back separately as trailing."
     },
     "languages": {
       "title": "Node.js, Python and Java",

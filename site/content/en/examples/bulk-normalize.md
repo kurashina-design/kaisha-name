@@ -12,10 +12,10 @@ uses: [normalized, corporateType, position]
 Call `analyze()` once per name. Keep `original` next to the result when you import: it lets a person check any row later.
 
 - `prefix` and `suffix` rows are safe to replace with `normalized`.
-- `none` means no entity type was found at either end. `normalized` is the name with the outer whitespace removed.
-- `ambiguous` means both ends look like an entity type. Nothing is changed, so look at these rows yourself.
+- `none` means no entity type was found. `normalized` is the name with the outer whitespace removed.
+- `ambiguous` means more than one entity type was found. Nothing is changed, so look at these rows yourself.
 
-Spellings inside the name, such as `青葉（株）商事`, are never changed.
+When a name is followed by more text, such as an office name in `小林建設株式会社 介護サポート九州`, that text comes back as `trailing`. See [Rules](/docs/rules) for where the split happens.
 
 ## In each language
 

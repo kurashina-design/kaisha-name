@@ -5,7 +5,7 @@ const { t } = useI18n();
 const query = ref("（株） 青葉商事");
 const result = computed(() => analyze(query.value));
 
-const samples = ["（株） 青葉商事", "青葉商事(株）", "㈱青葉", "(一社)青葉協会", "医療法人社団 青葉会", "（株）青葉（同）"];
+const samples = ["（株） 青葉商事", "青葉商事(株）", "㈱青葉", "(一社)青葉協会", "小林建設株式会社介護サポート九州", "株式会社小林 アーネスト建設 介護サポート九州", "（株）青葉（同）"];
 
 const positionColor = computed(() => ({
   prefix: "primary",
@@ -74,6 +74,14 @@ const positionColor = computed(() => ({
       </div>
       <div class="flex items-center justify-between gap-3 px-3 py-2.5">
         <dt class="font-mono text-xs text-muted">
+          trailing
+        </dt>
+        <dd class="min-w-0 truncate">
+          {{ result.trailing ?? 'null' }}
+        </dd>
+      </div>
+      <div class="flex items-center justify-between gap-3 px-3 py-2.5">
+        <dt class="font-mono text-xs text-muted">
           position
         </dt>
         <dd>
@@ -88,6 +96,9 @@ const positionColor = computed(() => ({
     </dl>
     <p class="text-xs text-dimmed">
       {{ t(`hero.positionHint.${result.position}`) }}
+      <template v-if="result.trailing !== null">
+        {{ t('hero.trailingHint') }}
+      </template>
     </p>
   </div>
 </template>

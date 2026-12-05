@@ -29,7 +29,7 @@ import { analyze } from "kaisha-name";
 
 const result = analyze("青葉商事（株）");
 // { original: "青葉商事（株）", normalized: "青葉商事株式会社",
-//   corporateType: "株式会社", baseName: "青葉商事", position: "suffix" }
+//   corporateType: "株式会社", baseName: "青葉商事", trailing: null, position: "suffix" }
 ```
 
 ### Python
@@ -45,6 +45,20 @@ print(result.corporate_type)  # 学校法人
 print(result.base_name)       # 青葉学園
 print(result.position)        # prefix
 ```
+
+### 戻り値
+
+| 項目 | 内容 |
+| --- | --- |
+| `original` | 元の入力 |
+| `normalized` | 法人格を正式名に展開し、元の位置に置いた名前 |
+| `corporateType` | 法人格。見つからないとき、曖昧なときは null |
+| `baseName` | 法人格を除いた名前 |
+| `trailing` | 商号の後ろに続く部分。`小林建設株式会社介護サポート九州` の `介護サポート九州` など。事業所名や支店名であることが多いが、意味は判定しない。ない場合は null |
+| `position` | `prefix`（前株）、`suffix`（後株）、`none`、`ambiguous` |
+
+Python では `corporate_type`・`base_name`、Java ではゲッターと列挙型 `Position` を使います。
+`trailing` を区切る規則とその根拠は[変換仕様](spec/normalization.md)にあります。区切りを使わない場合は `normalized` を使ってください。
 
 ## 対応環境
 

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "spec/rules.tsv"
 LEGAL = ("LICENSE", "NOTICE")
 CASES = json.loads((ROOT / "tests/cases.json").read_text(encoding="utf-8"))
-FIELDS = ("original", "normalized", "corporateType", "baseName", "position")
+FIELDS = ("original", "normalized", "corporateType", "baseName", "trailing", "position")
 
 
 def verify(results):
@@ -41,7 +41,7 @@ def check_python():
         result = analyze(case["original"])
         results.append(dict(zip(FIELDS, (
             result.original, result.normalized, result.corporate_type,
-            result.base_name, result.position,
+            result.base_name, result.trailing, result.position,
         ))))
     verify(results)
     for value in (None, 1, True, [], {}):

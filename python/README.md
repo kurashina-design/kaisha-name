@@ -15,10 +15,11 @@ result = analyze("学校法人　青葉学園")
 print(result.normalized)      # 学校法人青葉学園
 print(result.corporate_type)  # 学校法人
 print(result.base_name)       # 青葉学園
+print(result.trailing)        # None
 print(result.position)        # prefix
 ```
 
-`position` は `prefix`、`suffix`、`none`、`ambiguous` のいずれかです。文字列以外を渡すと `TypeError` を送出します。Python 3.11 以降に対応します。
+会社名の後ろに事業所名などが続く入力（`小林建設株式会社介護サポート九州`）では、続く部分を `trailing` に返します。`position` は `prefix`、`suffix`、`none`、`ambiguous` のいずれかです。文字列以外を渡すと `TypeError` を送出します。Python 3.11 以降に対応します。
 
 変換仕様、Java 版と Node.js 版は [GitHub リポジトリ](https://github.com/kurashina-design/kaisha-name) を参照してください。
 

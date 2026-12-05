@@ -14,6 +14,9 @@ import java.util.Objects;
 /** Normalizes Japanese corporate names and extracts a corporate type. */
 public final class KaishaName {
     private static final String BOUNDARY_SPACE = "\t\n\u000B\f\r \u3000";
+    // In a registered trade name, a space may separate only words written in romaji
+    // (guidance of the Ministry of Justice).
+    private static final String ROMAJI_SYMBOLS = "&'\u2019,-\u2010.\u30FB\uFF06\uFF07\uFF0C\uFF0D\uFF0E\uFF65";
     private static final List<Rule> RULES = loadRules();
 
     private KaishaName() {}
@@ -27,13 +30,16 @@ public final class KaishaName {
         private final String normalized;
         private final String corporateType;
         private final String baseName;
+        private final String trailing;
         private final Position position;
 
-        private Result(String original, String normalized, String corporateType, String baseName, Position position) {
+        private Result(String original, String normalized, String corporateType, String baseName,
+                       String trailing, Position position) {
             this.original = original;
             this.normalized = normalized;
             this.corporateType = corporateType;
             this.baseName = baseName;
+            this.trailing = trailing;
             this.position = position;
         }
 
@@ -41,6 +47,8 @@ public final class KaishaName {
         public String getNormalized() { return normalized; }
         public String getCorporateType() { return corporateType; }
         public String getBaseName() { return baseName; }
+        /** @return text after the corporate type that is not part of the name, or null */
+        public String getTrailing() { return trailing; }
         public Position getPosition() { return position; }
     }
 
@@ -56,22 +64,84 @@ public final class KaishaName {
         String name = trimBoundary(original);
         Rule prefix = findRule(name, true);
         if (prefix != null && prefix.surface.equals(name)) {
-            return new Result(original, prefix.display, prefix.corporateType, "", Position.PREFIX);
+            return new Result(original, prefix.display, prefix.corporateType, "", null, Position.PREFIX);
         }
 
         Rule suffix = findRule(name, false);
         if (prefix != null && suffix != null) {
-            return new Result(original, name, null, name, Position.AMBIGUOUS);
+            return new Result(original, name, null, name, null, Position.AMBIGUOUS);
         }
         if (prefix != null) {
-            String baseName = trimBoundary(name.substring(prefix.surface.length()));
-            return new Result(original, prefix.display + baseName, prefix.corporateType, baseName, Position.PREFIX);
+            String body = trimStart(name.substring(prefix.surface.length()));
+            int[] split = findTrailingSplit(body);
+            String baseName = split == null ? body : body.substring(0, split[0]);
+            String trailing = split == null ? null : body.substring(split[1]);
+            return new Result(original, prefix.display + body, prefix.corporateType, baseName, trailing,
+                Position.PREFIX);
         }
         if (suffix != null) {
-            String baseName = trimBoundary(name.substring(0, name.length() - suffix.surface.length()));
-            return new Result(original, baseName + suffix.display, suffix.corporateType, baseName, Position.SUFFIX);
+            String baseName = trimEnd(name.substring(0, name.length() - suffix.surface.length()));
+            return new Result(original, baseName + suffix.display, suffix.corporateType, baseName, null,
+                Position.SUFFIX);
         }
-        return new Result(original, name, null, name, Position.NONE);
+
+        List<Integer> positions = new ArrayList<>();
+        List<Rule> inner = new ArrayList<>();
+        int index = 0;
+        while (index < name.length()) {
+            Rule rule = findRuleAt(name, index);
+            if (rule != null) {
+                positions.add(index);
+                inner.add(rule);
+                index += rule.surface.length();
+            } else {
+                index++;
+            }
+        }
+        if (inner.size() == 1) {
+            Rule rule = inner.get(0);
+            int start = positions.get(0);
+            String baseName = trimEnd(name.substring(0, start));
+            String rest = name.substring(start + rule.surface.length());
+            return new Result(original, baseName + rule.display + rest, rule.corporateType, baseName,
+                trimStart(rest), Position.SUFFIX);
+        }
+        return new Result(original, name, null, name, null, inner.isEmpty() ? Position.NONE : Position.AMBIGUOUS);
+    }
+
+    /** Returns the start and end of the first space run that is not between romaji words, or null. */
+    private static int[] findTrailingSplit(String body) {
+        int index = 0;
+        while (index < body.length()) {
+            if (!isSpace(body.charAt(index))) {
+                index++;
+                continue;
+            }
+            int end = index;
+            while (end < body.length() && isSpace(body.charAt(end))) {
+                end++;
+            }
+            if (!(isRomaji(body.charAt(index - 1)) && isRomaji(body.charAt(end)))) {
+                return new int[] {index, end};
+            }
+            index = end;
+        }
+        return null;
+    }
+
+    private static boolean isRomaji(char c) {
+        return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+            || (c >= '\uFF21' && c <= '\uFF3A') || (c >= '\uFF41' && c <= '\uFF5A') || (c >= '\uFF10' && c <= '\uFF19')
+            || ROMAJI_SYMBOLS.indexOf(c) >= 0;
+    }
+
+    private static Rule findRuleAt(String name, int index) {
+        for (Rule rule : RULES) {
+            if (name.startsWith(rule.surface, index)) {
+                return rule;
+            }
+        }
+        return null;
     }
 
     private static Rule findRule(String name, boolean prefix) {
@@ -83,16 +153,28 @@ public final class KaishaName {
         return null;
     }
 
-    private static String trimBoundary(String value) {
+    private static boolean isSpace(char c) {
+        return BOUNDARY_SPACE.indexOf(c) >= 0;
+    }
+
+    private static String trimStart(String value) {
         int start = 0;
-        int end = value.length();
-        while (start < end && BOUNDARY_SPACE.indexOf(value.charAt(start)) >= 0) {
+        while (start < value.length() && isSpace(value.charAt(start))) {
             start++;
         }
-        while (end > start && BOUNDARY_SPACE.indexOf(value.charAt(end - 1)) >= 0) {
+        return value.substring(start);
+    }
+
+    private static String trimEnd(String value) {
+        int end = value.length();
+        while (end > 0 && isSpace(value.charAt(end - 1))) {
             end--;
         }
-        return value.substring(start, end);
+        return value.substring(0, end);
+    }
+
+    private static String trimBoundary(String value) {
+        return trimEnd(trimStart(value));
     }
 
     private static List<Rule> loadRules() {

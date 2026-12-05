@@ -19,6 +19,7 @@ public final class Check {
                 encode(result.getNormalized()),
                 encode(result.getCorporateType()),
                 encode(result.getBaseName()),
+                encode(result.getTrailing()),
                 result.getPosition().name().toLowerCase(Locale.ROOT)));
         }
     }

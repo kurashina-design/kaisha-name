@@ -8,7 +8,7 @@ const input = ref([
   "㈲ 若葉工務店",
   "(一社)青葉協会",
   "医療法人社団　青葉会",
-  "青葉（株）商事",
+  "小林建設株式会社 介護サポート九州",
   "（株）青葉（同）",
 ].join("\n"));
 
@@ -40,6 +40,9 @@ useDemoState({ "rows[0]": computed(() => rows.value[0] ?? null) });
               corporateType
             </th>
             <th class="px-3 py-2 font-mono">
+              trailing
+            </th>
+            <th class="px-3 py-2 font-mono">
               position
             </th>
           </tr>
@@ -54,6 +57,9 @@ useDemoState({ "rows[0]": computed(() => rows.value[0] ?? null) });
             </td>
             <td class="px-3 py-2">
               {{ row.corporateType ?? "—" }}
+            </td>
+            <td class="px-3 py-2">
+              {{ row.trailing ?? "—" }}
             </td>
             <td class="px-3 py-2">
               <UBadge

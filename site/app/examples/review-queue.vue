@@ -8,13 +8,15 @@ const names = ref([
   "青葉ホールディングス",
   "（有）若葉",
   "株式会社",
+  "小林建設株式会社介護サポート九州",
 ]);
 const newName = ref("");
 
-// Accept a result automatically only when an entity type was found at one end
-// and a name remains. Everything else goes to a person.
+// Accept a result automatically only when an entity type was found at one end,
+// a name remains, and nothing follows the trade name. Everything else goes to a person.
 function needsReview(result: Result) {
-  return result.position === "none" || result.position === "ambiguous" || result.baseName === "";
+  return result.position === "none" || result.position === "ambiguous" || result.baseName === ""
+    || result.trailing !== null;
 }
 
 const results = computed(() => names.value.map((name) => analyze(name)));
@@ -29,7 +31,7 @@ function add() {
 // Site helper: shows these values live next to the demo.
 useDemoState({
   accepted: computed(() => accepted.value.map((r) => r.normalized)),
-  review: computed(() => review.value.map((r) => ({ original: r.original, position: r.position }))),
+  review: computed(() => review.value.map((r) => ({ original: r.original, position: r.position, trailing: r.trailing }))),
 });
 </script>
 
@@ -83,7 +85,7 @@ useDemoState({
             class="flex items-center justify-between gap-2"
           >
             <span>{{ r.original }}</span>
-            <code class="text-xs text-muted">{{ r.position }}</code>
+            <code class="text-xs text-muted">{{ r.trailing !== null ? `trailing: ${r.trailing}` : r.position }}</code>
           </li>
         </ul>
       </UCard>

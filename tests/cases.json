@@ -4,6 +4,7 @@
     "normalized": "株式会社青葉商事",
     "corporateType": "株式会社",
     "baseName": "青葉商事",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -11,6 +12,7 @@
     "normalized": "株式会社青葉商事",
     "corporateType": "株式会社",
     "baseName": "青葉商事",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -18,6 +20,7 @@
     "normalized": "青葉商事株式会社",
     "corporateType": "株式会社",
     "baseName": "青葉商事",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -25,6 +28,7 @@
     "normalized": "青葉商事株式会社",
     "corporateType": "株式会社",
     "baseName": "青葉商事",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -32,6 +36,7 @@
     "normalized": "株式会社青葉",
     "corporateType": "株式会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -39,6 +44,7 @@
     "normalized": "青葉株式会社",
     "corporateType": "株式会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -46,6 +52,7 @@
     "normalized": "医療法人社団青葉会",
     "corporateType": "医療法人社団",
     "baseName": "青葉会",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -53,20 +60,23 @@
     "normalized": "青葉会地方独立行政法人",
     "corporateType": "地方独立行政法人",
     "baseName": "青葉会",
+    "trailing": null,
     "position": "suffix"
   },
   {
     "original": "青葉（株）商事",
-    "normalized": "青葉（株）商事",
-    "corporateType": null,
-    "baseName": "青葉（株）商事",
-    "position": "none"
+    "normalized": "青葉株式会社商事",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "trailing": "商事",
+    "position": "suffix"
   },
   {
     "original": "（株）青葉（同）",
     "normalized": "（株）青葉（同）",
     "corporateType": null,
     "baseName": "（株）青葉（同）",
+    "trailing": null,
     "position": "ambiguous"
   },
   {
@@ -74,13 +84,15 @@
     "normalized": "（株）青葉（株）",
     "corporateType": null,
     "baseName": "（株）青葉（株）",
+    "trailing": null,
     "position": "ambiguous"
   },
   {
     "original": "　学校法人 \t青葉  Ａ&B　学園　\n",
     "normalized": "学校法人青葉  Ａ&B　学園",
     "corporateType": "学校法人",
-    "baseName": "青葉  Ａ&B　学園",
+    "baseName": "青葉",
+    "trailing": "Ａ&B　学園",
     "position": "prefix"
   },
   {
@@ -88,6 +100,7 @@
     "normalized": "青葉一般社団法人",
     "corporateType": "一般社団法人",
     "baseName": "青葉",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -95,6 +108,7 @@
     "normalized": "医療法人社団",
     "corporateType": "医療法人社団",
     "baseName": "",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -102,6 +116,7 @@
     "normalized": "合同会社",
     "corporateType": "合同会社",
     "baseName": "",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -109,6 +124,7 @@
     "normalized": "NPO法人青葉",
     "corporateType": "特定非営利活動法人",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -116,6 +132,7 @@
     "normalized": "",
     "corporateType": null,
     "baseName": "",
+    "trailing": null,
     "position": "none"
   },
   {
@@ -123,6 +140,7 @@
     "normalized": "",
     "corporateType": null,
     "baseName": "",
+    "trailing": null,
     "position": "none"
   },
   {
@@ -130,34 +148,39 @@
     "normalized": "青葉",
     "corporateType": null,
     "baseName": "青葉",
+    "trailing": null,
     "position": "none"
   },
   {
-    "original": " （株）青葉",
-    "normalized": " （株）青葉",
-    "corporateType": null,
-    "baseName": " （株）青葉",
-    "position": "none"
+    "original": "\u00a0（株）青葉",
+    "normalized": "\u00a0株式会社青葉",
+    "corporateType": "株式会社",
+    "baseName": "\u00a0",
+    "trailing": "青葉",
+    "position": "suffix"
   },
   {
     "original": "青葉🌱（有）",
     "normalized": "青葉🌱有限会社",
     "corporateType": "有限会社",
     "baseName": "青葉🌱",
+    "trailing": null,
     "position": "suffix"
   },
   {
     "original": "青葉（株） \u2028",
-    "normalized": "青葉（株） \u2028",
-    "corporateType": null,
-    "baseName": "青葉（株） \u2028",
-    "position": "none"
+    "normalized": "青葉株式会社 \u2028",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "trailing": "\u2028",
+    "position": "suffix"
   },
   {
     "original": "ＮＰＯ法人 青葉",
     "normalized": "ＮＰＯ法人青葉",
     "corporateType": "特定非営利活動法人",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -165,6 +188,7 @@
     "normalized": "ＮＰＯ法人",
     "corporateType": "特定非営利活動法人",
     "baseName": "",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -172,6 +196,7 @@
     "normalized": "株式会社Blue Field",
     "corporateType": "株式会社",
     "baseName": "Blue Field",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -179,6 +204,7 @@
     "normalized": "株式会社藤井商店",
     "corporateType": "株式会社",
     "baseName": "藤井商店",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -186,6 +212,7 @@
     "normalized": "株式会社藤井商店",
     "corporateType": "株式会社",
     "baseName": "藤井商店",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -193,6 +220,7 @@
     "normalized": "株式会社青葉",
     "corporateType": "株式会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -200,6 +228,7 @@
     "normalized": "青葉株式会社",
     "corporateType": "株式会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -207,6 +236,7 @@
     "normalized": "株式会社",
     "corporateType": "株式会社",
     "baseName": "",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -214,6 +244,7 @@
     "normalized": "(株）青葉（同)",
     "corporateType": null,
     "baseName": "(株）青葉（同)",
+    "trailing": null,
     "position": "ambiguous"
   },
   {
@@ -221,6 +252,7 @@
     "normalized": "株式会社青葉",
     "corporateType": "株式会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -228,6 +260,7 @@
     "normalized": "青葉有限会社",
     "corporateType": "有限会社",
     "baseName": "青葉",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -235,6 +268,7 @@
     "normalized": "一般社団法人青葉協会",
     "corporateType": "一般社団法人",
     "baseName": "青葉協会",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -242,6 +276,7 @@
     "normalized": "公益財団法人青葉財団",
     "corporateType": "公益財団法人",
     "baseName": "青葉財団",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -249,6 +284,7 @@
     "normalized": "青葉会医療法人",
     "corporateType": "医療法人",
     "baseName": "青葉会",
+    "trailing": null,
     "position": "suffix"
   },
   {
@@ -256,6 +292,7 @@
     "normalized": "学校法人青葉学園",
     "corporateType": "学校法人",
     "baseName": "青葉学園",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -263,6 +300,7 @@
     "normalized": "社会福祉法人青葉会",
     "corporateType": "社会福祉法人",
     "baseName": "青葉会",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -270,6 +308,7 @@
     "normalized": "特定非営利活動法人青葉",
     "corporateType": "特定非営利活動法人",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -277,6 +316,7 @@
     "normalized": "社団法人青葉",
     "corporateType": "社団法人",
     "baseName": "青葉",
+    "trailing": null,
     "position": "prefix"
   },
   {
@@ -284,6 +324,135 @@
     "normalized": "青葉地方独立行政法人",
     "corporateType": "地方独立行政法人",
     "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "小林建設株式会社介護サポート九州",
+    "normalized": "小林建設株式会社介護サポート九州",
+    "corporateType": "株式会社",
+    "baseName": "小林建設",
+    "trailing": "介護サポート九州",
+    "position": "suffix"
+  },
+  {
+    "original": "小林建設（株）介護サポート九州",
+    "normalized": "小林建設株式会社介護サポート九州",
+    "corporateType": "株式会社",
+    "baseName": "小林建設",
+    "trailing": "介護サポート九州",
+    "position": "suffix"
+  },
+  {
+    "original": "小林建設株式会社 介護サポート九州",
+    "normalized": "小林建設株式会社 介護サポート九州",
+    "corporateType": "株式会社",
+    "baseName": "小林建設",
+    "trailing": "介護サポート九州",
+    "position": "suffix"
+  },
+  {
+    "original": "小林建設 株式会社　介護サポート九州",
+    "normalized": "小林建設株式会社　介護サポート九州",
+    "corporateType": "株式会社",
+    "baseName": "小林建設",
+    "trailing": "介護サポート九州",
+    "position": "suffix"
+  },
+  {
+    "original": "株式会社小林 アーネスト建設 介護サポート九州",
+    "normalized": "株式会社小林 アーネスト建設 介護サポート九州",
+    "corporateType": "株式会社",
+    "baseName": "小林",
+    "trailing": "アーネスト建設 介護サポート九州",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社　松本商店",
+    "normalized": "株式会社松本商店",
+    "corporateType": "株式会社",
+    "baseName": "松本商店",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社松本商店 九州営業所",
+    "normalized": "株式会社松本商店 九州営業所",
+    "corporateType": "株式会社",
+    "baseName": "松本商店",
+    "trailing": "九州営業所",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社　松本商店　九州営業所",
+    "normalized": "株式会社松本商店　九州営業所",
+    "corporateType": "株式会社",
+    "baseName": "松本商店",
+    "trailing": "九州営業所",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社 Blue Field 九州営業所",
+    "normalized": "株式会社Blue Field 九州営業所",
+    "corporateType": "株式会社",
+    "baseName": "Blue Field",
+    "trailing": "九州営業所",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社 A & B Co. 本社",
+    "normalized": "株式会社A & B Co. 本社",
+    "corporateType": "株式会社",
+    "baseName": "A & B Co.",
+    "trailing": "本社",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社ＡＢＣ ジャパン",
+    "normalized": "株式会社ＡＢＣ ジャパン",
+    "corporateType": "株式会社",
+    "baseName": "ＡＢＣ",
+    "trailing": "ジャパン",
+    "position": "prefix"
+  },
+  {
+    "original": "（株）青葉（同）商事",
+    "normalized": "株式会社青葉（同）商事",
+    "corporateType": "株式会社",
+    "baseName": "青葉（同）商事",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "一般社団法人日本医療法人協会",
+    "normalized": "一般社団法人日本医療法人協会",
+    "corporateType": "一般社団法人",
+    "baseName": "日本医療法人協会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "青葉（株）商事（同）",
+    "normalized": "青葉（株）商事合同会社",
+    "corporateType": "合同会社",
+    "baseName": "青葉（株）商事",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉（株）若葉（同）九州",
+    "normalized": "青葉（株）若葉（同）九州",
+    "corporateType": null,
+    "baseName": "青葉（株）若葉（同）九州",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "青葉 商事株式会社",
+    "normalized": "青葉 商事株式会社",
+    "corporateType": "株式会社",
+    "baseName": "青葉 商事",
+    "trailing": null,
     "position": "suffix"
   }
 ]
