@@ -187,5 +187,103 @@
     "corporateType": "株式会社",
     "baseName": "藤井商店",
     "position": "prefix"
+  },
+  {
+    "original": "（株)青葉",
+    "normalized": "株式会社青葉",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉(株）",
+    "normalized": "青葉株式会社",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "position": "suffix"
+  },
+  {
+    "original": "(株）",
+    "normalized": "株式会社",
+    "corporateType": "株式会社",
+    "baseName": "",
+    "position": "prefix"
+  },
+  {
+    "original": "(株）青葉（同)",
+    "normalized": "(株）青葉（同)",
+    "corporateType": null,
+    "baseName": "(株）青葉（同)",
+    "position": "ambiguous"
+  },
+  {
+    "original": "㈱ 青葉",
+    "normalized": "株式会社青葉",
+    "corporateType": "株式会社",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉㈲",
+    "normalized": "青葉有限会社",
+    "corporateType": "有限会社",
+    "baseName": "青葉",
+    "position": "suffix"
+  },
+  {
+    "original": "(一社)青葉協会",
+    "normalized": "一般社団法人青葉協会",
+    "corporateType": "一般社団法人",
+    "baseName": "青葉協会",
+    "position": "prefix"
+  },
+  {
+    "original": "（公財） 青葉財団",
+    "normalized": "公益財団法人青葉財団",
+    "corporateType": "公益財団法人",
+    "baseName": "青葉財団",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉会（医）",
+    "normalized": "青葉会医療法人",
+    "corporateType": "医療法人",
+    "baseName": "青葉会",
+    "position": "suffix"
+  },
+  {
+    "original": "(学)青葉学園",
+    "normalized": "学校法人青葉学園",
+    "corporateType": "学校法人",
+    "baseName": "青葉学園",
+    "position": "prefix"
+  },
+  {
+    "original": "(福) 青葉会",
+    "normalized": "社会福祉法人青葉会",
+    "corporateType": "社会福祉法人",
+    "baseName": "青葉会",
+    "position": "prefix"
+  },
+  {
+    "original": "（特非)青葉",
+    "normalized": "特定非営利活動法人青葉",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "（社）青葉",
+    "normalized": "社団法人青葉",
+    "corporateType": "社団法人",
+    "baseName": "青葉",
+    "position": "prefix"
+  },
+  {
+    "original": "青葉（地独)",
+    "normalized": "青葉地方独立行政法人",
+    "corporateType": "地方独立行政法人",
+    "baseName": "青葉",
+    "position": "suffix"
   }
 ]

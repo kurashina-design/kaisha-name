@@ -98,7 +98,20 @@ public final class KaishaName {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] fields = line.split("\t", 3);
-                rules.add(new Rule(fields[0], fields[1], fields.length == 3 ? fields[2] : fields[1]));
+                String surface = fields[0];
+                String display = fields[1];
+                String corporateType = fields.length == 3 ? fields[2] : display;
+                if (surface.length() > 2 && surface.startsWith("（") && surface.endsWith("）")) {
+                    // Full-width parenthesized forms also match half-width and mixed parentheses.
+                    String inner = surface.substring(1, surface.length() - 1);
+                    for (String opening : new String[] {"（", "("}) {
+                        for (String closing : new String[] {"）", ")"}) {
+                            rules.add(new Rule(opening + inner + closing, display, corporateType));
+                        }
+                    }
+                } else {
+                    rules.add(new Rule(surface, display, corporateType));
+                }
             }
         } catch (IOException exception) {
             throw new IllegalStateException("Cannot load corporate type rules", exception);

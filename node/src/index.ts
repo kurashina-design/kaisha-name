@@ -13,9 +13,15 @@ export interface Result {
 const rules = readFileSync(new URL("./rules.tsv", import.meta.url), "utf8")
   .trimEnd()
   .split(/\r?\n/)
-  .map((line) => {
+  .flatMap((line) => {
     const [surface, display, corporateType = display] = line.split("\t");
-    return { surface, display, corporateType };
+    if (surface.length > 2 && surface.startsWith("（") && surface.endsWith("）")) {
+      // Full-width parenthesized forms also match half-width and mixed parentheses.
+      const inner = surface.slice(1, -1);
+      return ["（", "("].flatMap((opening) => ["）", ")"].map((closing) =>
+        ({ surface: opening + inner + closing, display, corporateType })));
+    }
+    return [{ surface, display, corporateType }];
   })
   .sort((left, right) => right.surface.length - left.surface.length);
 

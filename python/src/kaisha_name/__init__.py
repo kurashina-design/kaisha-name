@@ -10,14 +10,20 @@ Position = Literal["prefix", "suffix", "none", "ambiguous"]
 _BOUNDARY_SPACE = "\t\n\v\f\r \u3000"
 
 
-def _parse_rule(line: str) -> tuple[str, str, str]:
-    surface, display, *corporate_type = line.split("\t")
-    return surface, display, corporate_type[0] if corporate_type else display
+def _parse_rule(line: str) -> list[tuple[str, str, str]]:
+    surface, display, *rest = line.split("\t")
+    corporate_type = rest[0] if rest else display
+    if len(surface) > 2 and surface[0] == "（" and surface[-1] == "）":
+        # 全角括弧の表記は、半角括弧や全角・半角の混在にも一致させる。
+        return [(opening + surface[1:-1] + closing, display, corporate_type)
+                for opening in "（(" for closing in "）)"]
+    return [(surface, display, corporate_type)]
 
 
 _RULES = sorted(
-    (_parse_rule(line) for line in
-     files(__package__).joinpath("rules.tsv").read_text(encoding="utf-8").splitlines()),
+    (rule for line in
+     files(__package__).joinpath("rules.tsv").read_text(encoding="utf-8").splitlines()
+     for rule in _parse_rule(line)),
     key=lambda rule: len(rule[0]),
     reverse=True,
 )
