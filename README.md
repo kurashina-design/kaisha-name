@@ -132,4 +132,4 @@ Java・Node.js・Python の3つのパッケージは、同じバージョン番�
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE) で提供します。名前とロゴの扱いは [NOTICE](NOTICE) を参照してください。
+[Apache License 2.0](LICENSE) で提供します。名前とロゴの扱いは [NOTICE](NOTICE) を参照してください。貢献の条件は [CONTRIBUTING.md](CONTRIBUTING.md)、共通する考え方は [Kurashina Design オープンソース方針](https://github.com/kurashina-design/.github/blob/main/OPEN_SOURCE_POLICY.ja.md)にあります。
