@@ -8,7 +8,15 @@
 
 ### Java
 
-Maven Central への公開候補は `jp.kurashina:kaisha-name:0.1.0` です。
+[Maven Central](https://central.sonatype.com/artifact/jp.kurashina/kaisha-name) で公開しています。
+
+```xml
+<dependency>
+  <groupId>jp.kurashina</groupId>
+  <artifactId>kaisha-name</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
 
 ```java
 import jp.kurashina.kaishaname.KaishaName;
@@ -22,7 +30,11 @@ System.out.println(result.getPosition());      // PREFIX
 
 ### Node.js
 
-npm のパッケージ名は `@kurashina-design/kaisha-name` です。型定義を同梱した ES モジュールを配布します。
+[npm](https://www.npmjs.com/package/@kurashina-design/kaisha-name) で公開しています。型定義を同梱した ES モジュールです。
+
+```sh
+npm install @kurashina-design/kaisha-name
+```
 
 ```typescript
 import { analyze } from "@kurashina-design/kaisha-name";
@@ -34,7 +46,11 @@ const result = analyze("青葉商事（株）");
 
 ### Python
 
-PyPI への公開候補は `kaisha-name` です。
+[PyPI](https://pypi.org/project/kaisha-name/) で公開しています。
+
+```sh
+pip install kaisha-name
+```
 
 ```python
 from kaisha_name import analyze
@@ -97,7 +113,7 @@ python3 -m venv .venv
 
 ## リリース
 
-1. `node/package.json`（と `package-lock.json`）、`python/pyproject.toml`、`java/pom.xml` のバージョンを同じ番号に上げる。`python3 tests/check_version.py` で揃っていることを確かめる。
+1. `node/package.json`（と `package-lock.json`）、`python/pyproject.toml`、`java/pom.xml` のバージョンを同じ番号に上げる。`python3 tests/check_version.py` で揃っていることを確かめる。README とサイトの getting-started（英日）にある Maven の `<version>` も合わせる。
 2. main に push し、CI が成功することを確かめる。
 3. そのコミットに `v` を付けたタグ（例 `v0.1.0`）を付けて push する。
 4. Actions の [Release](.github/workflows/release.yml) を、「Use workflow from」でタグを選び、公開先（`testpypi`、`pypi`、`npm`）を選んで実行する。タグでないと止まる。どの公開先でも、3言語の配布物を作り、最低対応バージョンで共通ケースを検証してから、公開先と同じ名前の環境の承認を待って公開する。

@@ -65,7 +65,7 @@
   },
   "install": {
     "title": "Install",
-    "notYet": "Version 0.1.0 is being prepared for npm, PyPI and Maven Central."
+    "registries": "Published on"
   },
   "brand": {
     "title": "An open source project by Kurashina Design",

@@ -34,6 +34,12 @@ const features = computed(() =>
   })),
 );
 
+const registries = [
+  { label: "npm", to: "https://www.npmjs.com/package/@kurashina-design/kaisha-name" },
+  { label: "PyPI", to: "https://pypi.org/project/kaisha-name/" },
+  { label: "Maven Central", to: "https://central.sonatype.com/artifact/jp.kurashina/kaisha-name" },
+];
+
 const installs = [
   {
     label: "Node.js",
@@ -166,8 +172,17 @@ const categoryIcons: Record<string, string> = {
           <pre class="overflow-x-auto rounded-md bg-elevated p-4 text-sm"><code>{{ item.code }}</code></pre>
         </template>
       </UTabs>
-      <p class="mx-auto mt-3 max-w-3xl text-center text-sm text-muted">
-        {{ t('install.notYet') }}
+      <p class="mx-auto mt-3 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted">
+        <span>{{ t('install.registries') }}</span>
+        <ULink
+          v-for="r in registries"
+          :key="r.label"
+          :to="r.to"
+          target="_blank"
+          class="text-primary hover:underline"
+        >
+          {{ r.label }}
+        </ULink>
       </p>
     </UPageSection>
 

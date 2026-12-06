@@ -65,7 +65,7 @@
   },
   "install": {
     "title": "インストール",
-    "notYet": "0.1.0 を npm、PyPI、Maven Central に公開する準備をしています。"
+    "registries": "公開先"
   },
   "brand": {
     "title": "Kurashina Design のオープンソース",
