@@ -22,10 +22,10 @@ System.out.println(result.getPosition());      // PREFIX
 
 ### Node.js
 
-npm への公開候補は `kaisha-name` です。型定義を同梱した ES モジュールを配布します。
+npm のパッケージ名は `@kurashina-design/kaisha-name` です。型定義を同梱した ES モジュールを配布します。
 
 ```typescript
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 const result = analyze("青葉商事（株）");
 // { original: "青葉商事（株）", normalized: "青葉商事株式会社",
@@ -87,7 +87,7 @@ mvn -f java/pom.xml verify
 python3 tests/check.py java java/target/kaisha-name-0.1.0.jar
 
 (cd node && npm ci && npm pack)
-python3 tests/check.py node node/kaisha-name-0.1.0.tgz
+python3 tests/check.py node node/kurashina-design-kaisha-name-0.1.0.tgz
 
 python3 -m venv .venv
 .venv/bin/python -m pip wheel --no-deps ./python -w dist
@@ -97,12 +97,13 @@ python3 -m venv .venv
 
 ## リリース
 
-1. `node/package.json`、`python/pyproject.toml`、`java/pom.xml` のバージョンを同じ番号に上げる。`python3 tests/check_version.py` で揃っていることを確かめる。
+1. `node/package.json`（と `package-lock.json`）、`python/pyproject.toml`、`java/pom.xml` のバージョンを同じ番号に上げる。`python3 tests/check_version.py` で揃っていることを確かめる。
 2. main に push し、CI が成功することを確かめる。
-3. `v` を付けたタグ（例 `v0.1.0`）を push する。[Release](.github/workflows/release.yml) が3言語の配布物を作って最低対応バージョンで検証し、`release` 環境の承認の後に npm・PyPI・Maven Central へ公開する。
-4. Maven Central は検証済みのデプロイを [Central Portal](https://central.sonatype.com/) で手動で公開する。
+3. そのコミットに `v` を付けたタグ（例 `v0.1.0`）を付けて push する。
+4. Actions の [Release](.github/workflows/release.yml) を、「Use workflow from」でタグを選び、公開先（`testpypi`、`pypi`、`npm`）を選んで実行する。タグでないと止まる。どの公開先でも、3言語の配布物を作り、最低対応バージョンで共通ケースを検証してから、公開先と同じ名前の環境の承認を待って公開する。
+5. Maven Central は、タグのクリーンなチェックアウトで `mvn -B -P central-release -f java/pom.xml clean deploy` を実行し、検証済みのデプロイを [Central Portal](https://central.sonatype.com/) で確かめてから Publish する。
 
-npm と PyPI は Trusted Publishing を使うため、トークンを保存しません。Maven Central のトークンと署名鍵は `release` 環境のシークレットに置きます。
+TestPyPI、PyPI、npm は Trusted Publishing を使うため、トークンを保存しません。npm の最初の版は、パッケージがまだないため Trusted Publishing を登録できず、手元から `npm publish --access public` で公開します。Maven Central のトークンと署名鍵は、公開する人の手元（`~/.m2/settings.xml` と gpg-agent）にだけ置きます。
 
 ## バージョン
 

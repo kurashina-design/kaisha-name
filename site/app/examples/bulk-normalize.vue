@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 // One company name per line, as pasted from a CSV column.
 const input = ref([

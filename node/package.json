@@ -1,5 +1,5 @@
 {
-  "name": "kaisha-name",
+  "name": "@kurashina-design/kaisha-name",
   "version": "0.1.0",
   "description": "日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ",
   "author": {

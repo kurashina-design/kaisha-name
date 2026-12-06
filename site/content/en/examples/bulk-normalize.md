@@ -22,7 +22,7 @@ When a name is followed by more text, such as an office name in `小林建設株
 ::code-group
 
 ```js [Node.js]
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 for (const name of ["（株） 青葉商事", "青葉商事(株）", "（株）青葉（同）"]) {
   const r = analyze(name);

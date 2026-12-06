@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { analyze, type Result } from "kaisha-name";
+import { analyze, type Result } from "@kurashina-design/kaisha-name";
 
 const names = ref([
   "株式会社 青葉商事",

@@ -1,5 +1,5 @@
 // The library's own analysis code with the shared rules, for the browser.
-// The site imports this module as "kaisha-name". analyze() is the package API; the rest is for the site.
+// The site imports this module as "@kurashina-design/kaisha-name". analyze() is the package API; the rest is for the site.
 import { analyzeWith, parseRules, type Result } from "#kaisha-core";
 import rulesText from "../../../spec/rules.tsv?raw";
 

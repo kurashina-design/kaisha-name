@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 // Customer records typed by different people.
 const customers = [

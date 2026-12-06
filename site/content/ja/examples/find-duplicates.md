@@ -20,7 +20,7 @@ uses: [normalized]
 ::code-group
 
 ```js [Node.js]
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 const names = ["（株） 青葉商事", "㈱青葉商事", "青葉商事(株)", "青葉商事株式会社"];
 const groups = Map.groupBy(names, (name) => analyze(name).normalized);

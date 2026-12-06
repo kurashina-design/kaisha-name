@@ -57,9 +57,9 @@ def check_node(tarball):
 import { deepStrictEqual, throws } from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { analyze } from 'kaisha-name';
+import { analyze } from '@kurashina-design/kaisha-name';
 const [fixtures, rules, root] = process.argv.slice(1);
-const resource = new URL('rules.tsv', import.meta.resolve('kaisha-name'));
+const resource = new URL('rules.tsv', import.meta.resolve('@kurashina-design/kaisha-name'));
 deepStrictEqual(readFileSync(resource), readFileSync(rules));
 for (const name of ['LICENSE', 'NOTICE']) {
   deepStrictEqual(readFileSync(new URL(name, resource)), readFileSync(join(root, name)));

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // ruleRows is the content of spec/rules.tsv, which every package bundles.
 // It is a site helper here; the packages expose only analyze().
-import { analyze, ruleRows } from "kaisha-name";
+import { analyze, ruleRows } from "@kurashina-design/kaisha-name";
 
 const filter = ref("");
 

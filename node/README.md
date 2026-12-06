@@ -5,11 +5,11 @@
 株式会社・合同会社のほか、学校法人、医療法人、一般社団法人などを扱います。`（株）`、`㈱`、`(一社)`、`(医)`、`(特非)` などの略称は正式な法人格に展開します。括弧は全角・半角とその混在に対応します。処理はローカルで完結します。
 
 ```sh
-npm install kaisha-name
+npm install @kurashina-design/kaisha-name
 ```
 
 ```typescript
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 const result = analyze("青葉商事（株）");
 // { original: "青葉商事（株）", normalized: "青葉商事株式会社",

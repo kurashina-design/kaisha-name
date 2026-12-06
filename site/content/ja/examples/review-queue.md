@@ -22,7 +22,7 @@ uses: [position, baseName]
 ::code-group
 
 ```js [Node.js]
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 
 function needsReview(r) {
   return r.position === "none" || r.position === "ambiguous" || r.baseName === "" || r.trailing !== null;

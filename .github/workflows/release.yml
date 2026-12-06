@@ -1,23 +1,29 @@
 name: Release
 
-# Push a tag such as v0.1.0 to publish that version to npm, PyPI and Maven Central.
-# The tag must match the version in node/package.json, python/pyproject.toml and java/pom.xml.
+# Publishes one registry per run. Start it from the Actions tab, choose the
+# release tag (for example v0.1.0) under "Use workflow from", and pick the
+# target. Each target runs in a GitHub environment of the same name, so a
+# required reviewer must approve before anything is published.
 #
-# The publishing jobs run in the "release" environment. Add required reviewers to it in
-# Settings → Environments so that nothing is published without approval (environment
-# protection needs a public repository on the free plan).
+# The workflow file name and the environment names are registered as trusted
+# publishers on TestPyPI, PyPI and npm. Renaming them breaks publishing. No
+# registry token is stored.
 #
-# npm and PyPI use trusted publishing (no stored tokens). Register this workflow file name
-# (release.yml) and the environment name (release) as the trusted publisher on both. Renaming
-# either breaks publishing.
-#
-# Maven Central uses a portal token and a signing key stored as secrets of the environment:
-# MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, MAVEN_GPG_PRIVATE_KEY, MAVEN_GPG_PASSPHRASE.
-# The deployment is uploaded and validated; publish it by hand on central.sonatype.com.
+# The first npm version is published by hand, because npm accepts a trusted
+# publisher only for a package that already exists. Maven Central is always
+# released by hand.
 
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Registry to publish to
+        type: choice
+        required: true
+        options:
+          - testpypi
+          - pypi
+          - npm
 
 permissions:
   contents: read
@@ -30,6 +36,11 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      - name: Require a release tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Run this workflow from a release tag such as v0.1.0, not $GITHUB_REF."
+          exit 1
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -38,7 +49,7 @@ jobs:
           python-version: '3.11'
       - run: python tests/check_version.py "$GITHUB_REF_NAME"
 
-      # Java: build with JDK 21 for Java 8, then test the JAR on Java 8.
+      # Java is not published here, but its result must match the other two.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -55,15 +66,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: mkdir dist && (cd node && npm ci && npm pack --pack-destination ../dist)
-      - run: python tests/check.py node "dist/kaisha-name-${GITHUB_REF_NAME#v}.tgz"
+      - run: mkdir -p dist/node && (cd node && npm ci && npm pack --pack-destination ../dist/node)
+      - run: python tests/check.py node "dist/node/kurashina-design-kaisha-name-${GITHUB_REF_NAME#v}.tgz"
 
       # Python: build the sdist, build the wheel from it, and test the installed wheel.
       - run: |
           python -m pip install build twine
-          python -m build --outdir dist ./python
-          python -m twine check --strict dist/*.whl dist/*.tar.gz
-          python -m pip install --no-deps dist/*.whl
+          python -m build --outdir dist/python ./python
+          python -m twine check --strict dist/python/*
+          python -m pip install --no-deps dist/python/*.whl
           python tests/check.py python
 
       - uses: actions/upload-artifact@v4
@@ -72,10 +83,50 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  testpypi:
+    needs: verify
+    if: inputs.target == 'testpypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/kaisha-name/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/python/
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    needs: verify
+    if: inputs.target == 'pypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/kaisha-name/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/python/
+
   npm:
     needs: verify
+    if: inputs.target == 'npm'
     runs-on: ubuntu-latest
-    environment: release
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@kurashina-design/kaisha-name
     permissions:
       contents: read
       id-token: write
@@ -91,43 +142,4 @@ jobs:
       - name: Require npm 11.5.1 or later for trusted publishing
         run: node -e 'const [a,b,c]=process.argv[1].split(".").map(Number); process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"
       # Trusted publishing authenticates with OIDC and adds provenance. No token is used.
-      - run: npm publish dist/*.tgz --access public
-
-  pypi:
-    needs: verify
-    runs-on: ubuntu-latest
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - run: rm dist/*.tgz
-      - uses: pypa/gh-action-pypi-publish@release/v1
-
-  maven:
-    needs: verify
-    runs-on: ubuntu-latest
-    environment: release
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          server-id: central
-          server-username: MAVEN_CENTRAL_USERNAME
-          server-password: MAVEN_CENTRAL_PASSWORD
-          gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
-      # Uploads and validates the deployment. It is published by hand on central.sonatype.com.
-      - run: mvn -B -ntp -f java/pom.xml -P central-release deploy
-        env:
-          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
-          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+      - run: npm publish dist/node/*.tgz --access public

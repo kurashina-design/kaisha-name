@@ -43,7 +43,7 @@ jobs:
         run: |
           npm ci
           npm pack
-      - run: python3 tests/check.py node "node/kaisha-name-$(python3 tests/check_version.py).tgz"
+      - run: python3 tests/check.py node "node/kurashina-design-kaisha-name-$(python3 tests/check_version.py).tgz"
 
   python:
     runs-on: ubuntu-latest

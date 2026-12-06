@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ruleRows, surfaceCount } from "kaisha-name";
+import { ruleRows, surfaceCount } from "@kurashina-design/kaisha-name";
 import cases from "../../../tests/cases.json";
 
 const { t } = useI18n();
@@ -38,9 +38,9 @@ const installs = [
   {
     label: "Node.js",
     slot: "node",
-    code: `npm install kaisha-name
+    code: `npm install @kurashina-design/kaisha-name
 
-import { analyze } from "kaisha-name";
+import { analyze } from "@kurashina-design/kaisha-name";
 analyze("（株） 青葉商事").normalized; // "株式会社青葉商事"`,
   },
   {

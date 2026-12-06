@@ -16,8 +16,8 @@ export default defineNuxtConfig({
   // so every result on the site is what the packages return.
   alias: {
     "#kaisha-core": fileURLToPath(new URL("../node/src/core.ts", import.meta.url)),
-    // Examples import from "kaisha-name" like an application would.
-    "kaisha-name": fileURLToPath(new URL("./app/lib/kaisha-name.ts", import.meta.url)),
+    // Examples import from "@kurashina-design/kaisha-name" like an application would.
+    "@kurashina-design/kaisha-name": fileURLToPath(new URL("./app/lib/kaisha-name.ts", import.meta.url)),
   },
 
   vite: {
