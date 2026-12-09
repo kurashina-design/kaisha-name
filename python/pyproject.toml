@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kaisha-name"
 version = "0.1.0"
-description = "日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ"
+description = "Japanese company name libraries for Java, Node.js, and Python: normalize spelling variants and extract the legal entity type / 日本の会社名・法人名の表記ゆれを整え、法人格を取り出すライブラリ（Java・Node.js・Python）"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
