@@ -1,11 +1,13 @@
 import { fileURLToPath } from "node:url";
 
 const baseURL = process.env.NUXT_APP_BASE_URL || "/";
+const siteOrigin = process.env.SITE_ORIGIN || "https://kaisha-name.kurashina.jp";
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-01",
   modules: ["@nuxt/ui", "@nuxt/content", "@nuxtjs/i18n"],
+  seoFiles: { origin: siteOrigin, exclude: [] },
   css: ["~/assets/css/main.css"],
   devtools: { enabled: false },
 
@@ -62,7 +64,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    baseUrl: process.env.SITE_ORIGIN || "https://kaisha-name.kurashina.jp",
+    baseUrl: siteOrigin,
     defaultLocale: "en",
     strategy: "prefix_except_default",
     detectBrowserLanguage: false,
