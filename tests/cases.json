@@ -686,5 +686,229 @@
     "baseName": "青葉",
     "trailing": "本店",
     "position": "suffix"
+  },
+  {
+    "original": "株式會社山陽物産",
+    "normalized": "株式會社山陽物産",
+    "corporateType": "株式会社",
+    "baseName": "山陽物産",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "坂上造船合資會社",
+    "normalized": "坂上造船合資會社",
+    "corporateType": "合資会社",
+    "baseName": "坂上造船",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "有限会\ufa4c寿自動車",
+    "normalized": "有限会\ufa4c寿自動車",
+    "corporateType": "有限会社",
+    "baseName": "寿自動車",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "さわや株式會\ufa4c",
+    "normalized": "さわや株式會\ufa4c",
+    "corporateType": "株式会社",
+    "baseName": "さわや",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "財團法人開聞教育会",
+    "normalized": "財團法人開聞教育会",
+    "corporateType": "財団法人",
+    "baseName": "開聞教育会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人社團みなみ会",
+    "normalized": "医療法人社團みなみ会",
+    "corporateType": "医療法人社団",
+    "baseName": "みなみ会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "大雪土地改良区",
+    "normalized": "大雪土地改良区",
+    "corporateType": "土地改良区",
+    "baseName": "大雪",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "夕張川水系土地改良区連合",
+    "normalized": "夕張川水系土地改良区連合",
+    "corporateType": "土地改良区連合",
+    "baseName": "夕張川水系",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "古平町商工会",
+    "normalized": "古平町商工会",
+    "corporateType": "商工会",
+    "baseName": "古平町",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "北海道商工会連合会",
+    "normalized": "北海道商工会連合会",
+    "corporateType": "商工会連合会",
+    "baseName": "北海道",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "江別商工会議所",
+    "normalized": "江別商工会議所",
+    "corporateType": "商工会議所",
+    "baseName": "江別",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "日本商工会議所",
+    "normalized": "日本商工会議所",
+    "corporateType": "日本商工会議所",
+    "baseName": "",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "優良物件特定目的会社",
+    "normalized": "優良物件特定目的会社",
+    "corporateType": "特定目的会社",
+    "baseName": "優良物件",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "特定目的会社ＹＤＴ",
+    "normalized": "特定目的会社ＹＤＴ",
+    "corporateType": "特定目的会社",
+    "baseName": "ＹＤＴ",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "北海道電力健康保険組合",
+    "normalized": "北海道電力健康保険組合",
+    "corporateType": "健康保険組合",
+    "baseName": "北海道電力",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "健康保険組合連合会青森連合会",
+    "normalized": "健康保険組合連合会青森連合会",
+    "corporateType": "健康保険組合連合会",
+    "baseName": "青森連合会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "北海道建設国民健康保険組合",
+    "normalized": "北海道建設国民健康保険組合",
+    "corporateType": "国民健康保険組合",
+    "baseName": "北海道建設",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "函館市土地開発公社",
+    "normalized": "函館市土地開発公社",
+    "corporateType": "土地開発公社",
+    "baseName": "函館市",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "恵み野駅西口土地区画整理組合",
+    "normalized": "恵み野駅西口土地区画整理組合",
+    "corporateType": "土地区画整理組合",
+    "baseName": "恵み野駅西口",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "札幌北小売酒販組合",
+    "normalized": "札幌北小売酒販組合",
+    "corporateType": "酒販組合",
+    "baseName": "札幌北小売",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "北海道小売酒販組合連合会",
+    "normalized": "北海道小売酒販組合連合会",
+    "corporateType": "酒販組合連合会",
+    "baseName": "北海道小売",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青森県酒造組合",
+    "normalized": "青森県酒造組合",
+    "corporateType": "酒造組合",
+    "baseName": "青森県",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国農業共済組合連合会",
+    "normalized": "全国農業共済組合連合会",
+    "corporateType": "農業共済組合連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "国際廃炉技術研究組合",
+    "normalized": "国際廃炉技術研究組合",
+    "corporateType": "技術研究組合",
+    "baseName": "国際廃炉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "北海道信用保証協会",
+    "normalized": "北海道信用保証協会",
+    "corporateType": "信用保証協会",
+    "baseName": "北海道",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青森県農業信用基金協会",
+    "normalized": "青森県農業信用基金協会",
+    "corporateType": "農業信用基金協会",
+    "baseName": "青森県",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "北海道信用金庫健康保険組合",
+    "normalized": "北海道信用金庫健康保険組合",
+    "corporateType": "健康保険組合",
+    "baseName": "北海道信用金庫",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "一般社団法人在日ブラジル商工会議所",
+    "normalized": "一般社団法人在日ブラジル商工会議所",
+    "corporateType": null,
+    "baseName": "一般社団法人在日ブラジル商工会議所",
+    "trailing": null,
+    "position": "ambiguous"
   }
 ]
