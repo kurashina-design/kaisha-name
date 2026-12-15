@@ -454,5 +454,237 @@
     "baseName": "青葉 商事",
     "trailing": null,
     "position": "suffix"
+  },
+  {
+    "original": "全国農業協同組合連合会",
+    "normalized": "全国農業協同組合連合会",
+    "corporateType": "農業協同組合連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国共済農業協同組合連合会",
+    "normalized": "全国共済農業協同組合連合会",
+    "corporateType": "農業協同組合連合会",
+    "baseName": "全国共済",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "日本生活協同組合連合会",
+    "normalized": "日本生活協同組合連合会",
+    "corporateType": "消費生活協同組合連合会",
+    "baseName": "日本",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "みどり生活協同組合",
+    "normalized": "みどり生活協同組合",
+    "corporateType": "消費生活協同組合",
+    "baseName": "みどり",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国漁業協同組合連合会",
+    "normalized": "全国漁業協同組合連合会",
+    "corporateType": "漁業協同組合連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉漁業生産組合",
+    "normalized": "青葉漁業生産組合",
+    "corporateType": "漁業生産組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉水産加工業協同組合連合会",
+    "normalized": "青葉水産加工業協同組合連合会",
+    "corporateType": "水産加工業協同組合連合会",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国森林組合連合会",
+    "normalized": "全国森林組合連合会",
+    "corporateType": "森林組合連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉生産森林組合",
+    "normalized": "青葉生産森林組合",
+    "corporateType": "生産森林組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "社会保険労務士法人　青葉",
+    "normalized": "社会保険労務士法人青葉",
+    "corporateType": "社会保険労務士法人",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "行政書士法人青葉 札幌事務所",
+    "normalized": "行政書士法人青葉 札幌事務所",
+    "corporateType": "行政書士法人",
+    "baseName": "青葉",
+    "trailing": "札幌事務所",
+    "position": "prefix"
+  },
+  {
+    "original": "土地家屋調査士法人青葉",
+    "normalized": "土地家屋調査士法人青葉",
+    "corporateType": "土地家屋調査士法人",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "弁理士法人青葉国際特許事務所",
+    "normalized": "弁理士法人青葉国際特許事務所",
+    "corporateType": "弁理士法人",
+    "baseName": "青葉国際特許事務所",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "特許業務法人青葉",
+    "normalized": "特許業務法人青葉",
+    "corporateType": "弁理士法人",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "協同組合 青葉",
+    "normalized": "協同組合青葉",
+    "corporateType": "事業協同組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "青葉事業協同組合",
+    "normalized": "青葉事業協同組合",
+    "corporateType": "事業協同組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉協同小組合",
+    "normalized": "青葉協同小組合",
+    "corporateType": "事業協同小組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "第一勧業信用組合",
+    "normalized": "第一勧業信用組合",
+    "corporateType": "信用協同組合",
+    "baseName": "第一勧業",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉信用協同組合",
+    "normalized": "青葉信用協同組合",
+    "corporateType": "信用協同組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国信用協同組合連合会",
+    "normalized": "全国信用協同組合連合会",
+    "corporateType": "協同組合連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "中央労働金庫",
+    "normalized": "中央労働金庫",
+    "corporateType": "労働金庫",
+    "baseName": "中央",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "全国信用金庫連合会",
+    "normalized": "全国信用金庫連合会",
+    "corporateType": "信用金庫連合会",
+    "baseName": "全国",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉ワーカーズ労働者協同組合",
+    "normalized": "青葉ワーカーズ労働者協同組合",
+    "corporateType": "労働者協同組合",
+    "baseName": "青葉ワーカーズ",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉商店街振興組合",
+    "normalized": "青葉商店街振興組合",
+    "corporateType": "商店街振興組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "東京都印刷工業組合",
+    "normalized": "東京都印刷工業組合",
+    "corporateType": "商工組合",
+    "baseName": "東京都印刷",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "東京都中小企業団体中央会",
+    "normalized": "東京都中小企業団体中央会",
+    "corporateType": "中小企業団体中央会",
+    "baseName": "東京都",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "青葉リート投資法人",
+    "normalized": "青葉リート投資法人",
+    "corporateType": "投資法人",
+    "baseName": "青葉リート",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "有限責任事業組合青葉",
+    "normalized": "有限責任事業組合青葉",
+    "corporateType": "有限責任事業組合",
+    "baseName": "青葉",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "青葉農業協同組合本店",
+    "normalized": "青葉農業協同組合本店",
+    "corporateType": "農業協同組合",
+    "baseName": "青葉",
+    "trailing": "本店",
+    "position": "suffix"
   }
 ]
