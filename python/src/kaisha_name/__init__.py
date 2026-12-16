@@ -6,8 +6,9 @@ from typing import Literal
 
 __all__ = ["Position", "Result", "analyze"]
 
-Position = Literal["prefix", "suffix", "none", "ambiguous"]
+Position = Literal["prefix", "suffix", "middle", "none", "ambiguous"]
 _BOUNDARY_SPACE = "\t\n\v\f\r \u3000"
+_REMOVE_SPACE = str.maketrans("", "", _BOUNDARY_SPACE)
 
 
 def _parse_rule(line: str) -> list[tuple[str, str, str]]:
@@ -79,7 +80,7 @@ class Result:
     position: Position
 
 
-def analyze(original: str) -> Result:
+def _analyze_rules(original: str) -> Result:
     """法人格を判定し、元の入力と変換結果を返す。"""
     if not isinstance(original, str):
         raise TypeError("Company name must be a string")
@@ -112,3 +113,42 @@ def analyze(original: str) -> Result:
     if inner:
         return Result(original, name, None, name, None, "ambiguous")
     return Result(original, name, None, name, None, "none")
+
+
+def _load_registered():
+    registered = {}
+    for line in files(__package__).joinpath("registered.tsv").read_text(encoding="utf-8").split("\n"):
+        if not line:
+            continue
+        name, corporate_type, position, base = line.split("\t")
+        key = name.translate(_REMOVE_SPACE)
+        registered[key] = corporate_type, position, len(key) - len(base.translate(_REMOVE_SPACE))
+    return registered
+
+
+_REGISTERED = _load_registered()
+
+
+def analyze(original: str) -> Result:
+    """法人格を判定し、登記名の例外を適用する。"""
+    result = _analyze_rules(original)
+    name = result.normalized
+    for end in range(len(name), -1, -1):
+        if end != len(name) and name[end] not in _BOUNDARY_SPACE:
+            continue
+        match = _REGISTERED.get(name[:end].translate(_REMOVE_SPACE))
+        if match is None:
+            continue
+        corporate_type, position, width = match
+        body, trailing = name[:end], name[end:].lstrip(_BOUNDARY_SPACE)
+        if position != "middle":
+            step = 1 if position == "prefix" else -1
+            index = 0 if step == 1 else len(body) - 1
+            while width:
+                width -= body[index] not in _BOUNDARY_SPACE
+                index += step
+            body = (body[index:].lstrip(_BOUNDARY_SPACE) if step == 1
+                    else body[:index + 1].rstrip(_BOUNDARY_SPACE))
+        return Result(original, name, corporate_type, body.rstrip(_BOUNDARY_SPACE),
+                      trailing or None, position)
+    return result

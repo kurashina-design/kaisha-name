@@ -25,4 +25,4 @@ Source = "https://github.com/kurashina-design/kaisha-name/tree/main/python"
 Issues = "https://github.com/kurashina-design/kaisha-name/issues"
 
 [tool.setuptools.package-data]
-kaisha_name = ["rules.tsv", "py.typed"]
+kaisha_name = ["rules.tsv", "registered.tsv", "py.typed"]

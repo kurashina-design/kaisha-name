@@ -910,5 +910,77 @@
     "baseName": "一般社団法人在日ブラジル商工会議所",
     "trailing": null,
     "position": "ambiguous"
+  },
+  {
+    "original": "株式会社ライフサービス　司",
+    "normalized": "株式会社ライフサービス　司",
+    "corporateType": "株式会社",
+    "baseName": "ライフサービス　司",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社ライフサービス\t司 営業所",
+    "normalized": "株式会社ライフサービス\t司 営業所",
+    "corporateType": "株式会社",
+    "baseName": "ライフサービス\t司",
+    "trailing": "営業所",
+    "position": "prefix"
+  },
+  {
+    "original": "サンエース株式会社札幌",
+    "normalized": "サンエース株式会社札幌",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": null,
+    "position": "middle"
+  },
+  {
+    "original": "サンエース　株式会社札幌 支店",
+    "normalized": "サンエース株式会社札幌 支店",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": "支店",
+    "position": "middle"
+  },
+  {
+    "original": "サンエース㈱札幌",
+    "normalized": "サンエース株式会社札幌",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": null,
+    "position": "middle"
+  },
+  {
+    "original": "サンエース(株)札幌　支店",
+    "normalized": "サンエース株式会社札幌　支店",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": "支店",
+    "position": "middle"
+  },
+  {
+    "original": "サンエース株式会社札幌支店",
+    "normalized": "サンエース株式会社札幌支店",
+    "corporateType": "株式会社",
+    "baseName": "サンエース",
+    "trailing": "札幌支店",
+    "position": "suffix"
+  },
+  {
+    "original": "合資会社福岡県消費協同組合",
+    "normalized": "合資会社福岡県消費協同組合",
+    "corporateType": "合資会社",
+    "baseName": "福岡県消費協同組合",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "有限会社香港園有限会社",
+    "normalized": "有限会社香港園有限会社",
+    "corporateType": null,
+    "baseName": "有限会社香港園有限会社",
+    "trailing": null,
+    "position": "ambiguous"
   }
 ]

@@ -17,6 +17,7 @@
     "positionHint": {
       "prefix": "The entity type is at the start (前株). It is expanded and kept at the start.",
       "suffix": "The entity type ends the trade name (後株). It is expanded and kept after the name.",
+      "middle": "The entity type appears inside a listed registered name. The result keeps the full name.",
       "none": "No entity type found. Only the outer whitespace is trimmed.",
       "ambiguous": "More than one entity type. The name is left as it is, for a person to check."
     },

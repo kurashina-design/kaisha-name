@@ -8,7 +8,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /** Normalizes Japanese corporate names and extracts a corporate type. */
@@ -18,11 +20,12 @@ public final class KaishaName {
     // (guidance of the Ministry of Justice).
     private static final String ROMAJI_SYMBOLS = "&'\u2019,-\u2010.\u30FB\uFF06\uFF07\uFF0C\uFF0D\uFF0E\uFF65";
     private static final List<Rule> RULES = loadRules();
+    private static final Map<String, RegisteredName> REGISTERED = loadRegistered();
 
     private KaishaName() {}
 
     public enum Position {
-        PREFIX, SUFFIX, NONE, AMBIGUOUS
+        PREFIX, SUFFIX, MIDDLE, NONE, AMBIGUOUS
     }
 
     public static final class Result {
@@ -60,6 +63,38 @@ public final class KaishaName {
      * @throws NullPointerException if {@code original} is null
      */
     public static Result analyze(String original) {
+        Result result = analyzeRules(original);
+        String name = result.normalized;
+        for (int end = name.length(); end >= 0; end--) {
+            if (end != name.length() && !isSpace(name.charAt(end))) {
+                continue;
+            }
+            String body = name.substring(0, end);
+            RegisteredName entry = REGISTERED.get(withoutSpaces(body));
+            if (entry == null) {
+                continue;
+            }
+            String rest = name.substring(end);
+            String trailing = trimStart(rest);
+            if (entry.position != Position.MIDDLE) {
+                int step = entry.position == Position.PREFIX ? 1 : -1;
+                int index = step == 1 ? 0 : body.length() - 1;
+                int width = entry.width;
+                while (width > 0) {
+                    if (!isSpace(body.charAt(index))) {
+                        width--;
+                    }
+                    index += step;
+                }
+                body = step == 1 ? trimStart(body.substring(index)) : body.substring(0, index + 1);
+            }
+            return new Result(original, name, entry.corporateType, trimEnd(body),
+                trailing.isEmpty() ? null : trailing, entry.position);
+        }
+        return result;
+    }
+
+    private static Result analyzeRules(String original) {
         Objects.requireNonNull(original, "Company name must be a string");
         String name = trimBoundary(original);
         Rule prefix = findRule(name, true);
@@ -155,6 +190,48 @@ public final class KaishaName {
 
     private static boolean isSpace(char c) {
         return BOUNDARY_SPACE.indexOf(c) >= 0;
+    }
+
+    private static String withoutSpaces(String value) {
+        StringBuilder key = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            if (!isSpace(value.charAt(i))) {
+                key.append(value.charAt(i));
+            }
+        }
+        return key.toString();
+    }
+
+    private static Map<String, RegisteredName> loadRegistered() {
+        InputStream resource = KaishaName.class.getResourceAsStream("registered.tsv");
+        if (resource == null) {
+            throw new IllegalStateException("Missing registered names");
+        }
+        Map<String, RegisteredName> entries = new HashMap<>();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(resource, StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] fields = line.split("\t", -1);
+                String key = withoutSpaces(fields[0]);
+                entries.put(key, new RegisteredName(fields[1], Position.valueOf(fields[2].toUpperCase(java.util.Locale.ROOT)),
+                    key.length() - withoutSpaces(fields[3]).length()));
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException("Cannot load registered names", exception);
+        }
+        return Collections.unmodifiableMap(entries);
+    }
+
+    private static final class RegisteredName {
+        final String corporateType;
+        final Position position;
+        final int width;
+
+        RegisteredName(String corporateType, Position position, int width) {
+            this.corporateType = corporateType;
+            this.position = position;
+            this.width = width;
+        }
     }
 
     private static String trimStart(String value) {

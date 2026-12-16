@@ -23,7 +23,7 @@
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "files": ["dist"],
   "scripts": {
-    "build": "tsc && node -e \"for (const f of ['spec/rules.tsv','LICENSE','NOTICE']) require('node:fs').copyFileSync('../' + f, 'dist/' + f.split('/').pop())\"",
+    "build": "tsc && node -e \"for (const f of ['spec/rules.tsv','spec/registered.tsv','LICENSE','NOTICE']) require('node:fs').copyFileSync('../' + f, 'dist/' + f.split('/').pop())\"",
     "prepack": "npm run build"
   },
   "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3" }

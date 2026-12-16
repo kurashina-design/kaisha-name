@@ -10,6 +10,7 @@ const samples = ["（株） 青葉商事", "青葉商事(株）", "㈱青葉", "
 const positionColor = computed(() => ({
   prefix: "primary",
   suffix: "primary",
+  middle: "primary",
   none: "neutral",
   ambiguous: "warning",
 } as const)[result.value.position]);
