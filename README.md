@@ -69,9 +69,9 @@ print(result.position)        # prefix
 | `original` | 元の入力 |
 | `normalized` | 法人格を正式名に展開し、元の位置に置いた名前 |
 | `corporateType` | 法人格。見つからないとき、曖昧なときは null |
-| `baseName` | 法人格を除いた名前 |
+| `baseName` | 法人格を除いた名前。`middle` では法人格を含む名前全体 |
 | `trailing` | 商号の後ろに続く部分。`小林建設株式会社介護サポート九州` の `介護サポート九州` など。事業所名や支店名であることが多いが、意味は判定しない。ない場合は null |
-| `position` | `prefix`（前株）、`suffix`（後株）、`none`、`ambiguous` |
+| `position` | `prefix`（前株）、`suffix`（後株）、`middle`（一覧にある登記名の途中）、`none`、`ambiguous` |
 
 Python では `corporate_type`・`base_name`、Java ではゲッターと列挙型 `Position` を使います。
 `trailing` を区切る規則とその根拠は[変換仕様](spec/normalization.md)にあります。区切りを使わない場合は `normalized` を使ってください。
@@ -90,7 +90,9 @@ Python では `corporate_type`・`base_name`、Java ではゲッターと列挙�
 
 [変換仕様と入出力例](spec/normalization.md)に、空白の範囲、最長一致、両端一致、空入力の扱いを記載しています。
 全角・半角は変えません。そろえたいときは、先に Unicode の NFKC をかけてください。3言語とも標準の機能（Java `Normalizer.normalize(s, Normalizer.Form.NFKC)`、Node.js `s.normalize("NFKC")`、Python `unicodedata.normalize("NFKC", s)`）で同じ結果になり、判定も変わりません。
-[法人格ルール](spec/rules.tsv)と[共通テストデータ](tests/cases.json)は3言語で共通です。
+[法人格ルール](spec/rules.tsv)、[登記名の例外一覧](spec/registered.tsv)、[共通テストデータ](tests/cases.json)は3言語で共通です。
+
+例外一覧の出典は [国税庁法人番号公表サイト（国税庁）](https://www.houjin-bangou.nta.go.jp/) です。国税庁法人番号公表サイトの法人番号データ（2026-11-30版）を加工して作成し、[公共データ利用規約（第1.0版）](https://www.houjin-bangou.nta.go.jp/riyokiyaku/)に従って利用しています。
 変更時は Python の配布用コピーにも `cp spec/rules.tsv python/src/kaisha_name/rules.tsv` で反映してください。
 `LICENSE` と `NOTICE` を変えたときは `cp LICENSE NOTICE python/` で反映してください。
 テストは配布物に含まれるルール、`LICENSE`、`NOTICE` を元ファイルと照合します。

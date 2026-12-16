@@ -1,7 +1,7 @@
 // The analysis itself, without file access, so that it also runs in browsers.
 // index.ts loads the bundled rules.tsv and exposes analyze().
 
-export type Position = "prefix" | "suffix" | "none" | "ambiguous";
+export type Position = "prefix" | "suffix" | "middle" | "none" | "ambiguous";
 
 export interface Result {
   readonly original: string;
@@ -37,6 +37,56 @@ export function parseRules(text: string): Rule[] {
 }
 
 const boundarySpace = /^[\u0009-\u000D \u3000]$/;
+const allBoundarySpace = /[\u0009-\u000D \u3000]/g;
+
+interface RegisteredName {
+  corporateType: string;
+  position: "prefix" | "suffix" | "middle";
+  width: number;
+}
+
+export function parseRegistered(text: string): ReadonlyMap<string, RegisteredName> {
+  const entries = new Map<string, RegisteredName>();
+  for (const line of text.split("\n")) {
+    if (!line) continue;
+    const [name, corporateType, position, base] = line.split("\t");
+    if (name === undefined || corporateType === undefined || base === undefined
+        || (position !== "prefix" && position !== "suffix" && position !== "middle")) {
+      throw new Error("Invalid registered name entry");
+    }
+    const key = name.replace(allBoundarySpace, "");
+    entries.set(key, { corporateType, position, width: key.length - base.replace(allBoundarySpace, "").length });
+  }
+  return entries;
+}
+
+export function applyRegistered(entries: ReadonlyMap<string, RegisteredName>, result: Result): Result {
+  const name = result.normalized;
+  for (let end = name.length; end >= 0; end--) {
+    if (end !== name.length && !isSpace(name.charAt(end))) continue;
+    const entry = entries.get(name.slice(0, end).replace(allBoundarySpace, ""));
+    if (!entry) continue;
+    let { corporateType, position, width } = entry;
+    let baseName = name.slice(0, end);
+    const rest = name.slice(end);
+    const trailing = trimStart(rest) || null;
+    if (position !== "middle") {
+      const step = position === "prefix" ? 1 : -1;
+      let index = step === 1 ? 0 : baseName.length - 1;
+      while (width > 0) {
+        if (!isSpace(baseName.charAt(index))) width--;
+        index += step;
+      }
+      baseName = step === 1 ? trimStart(baseName.slice(index)) : baseName.slice(0, index + 1);
+    } else {
+      const source = trimBoundary(result.original);
+      if (trailing === null) baseName = source;
+      else if (source.endsWith(rest)) baseName = source.slice(0, -rest.length);
+    }
+    return { ...result, corporateType, position, baseName: trimEnd(baseName), trailing };
+  }
+  return result;
+}
 
 function isSpace(char: string): boolean {
   return boundarySpace.test(char);

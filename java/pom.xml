@@ -46,7 +46,7 @@
       <resource>
         <directory>${project.basedir}/../spec</directory>
         <targetPath>jp/kurashina/kaishaname</targetPath>
-        <includes><include>rules.tsv</include></includes>
+        <includes><include>rules.tsv</include><include>registered.tsv</include></includes>
       </resource>
       <resource>
         <directory>${project.basedir}/..</directory>

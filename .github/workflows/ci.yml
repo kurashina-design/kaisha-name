@@ -56,6 +56,7 @@ jobs:
         with:
           python-version: ${{ matrix.runtime }}
       - run: python tests/check_version.py
+      - run: python tests/check_registered.py
       - run: |
           python -m pip wheel --no-deps ./python -w dist
           python -m pip install --no-deps dist/*.whl

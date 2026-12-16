@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "spec/rules.tsv"
+REGISTERED = ROOT / "spec/registered.tsv"
 LEGAL = ("LICENSE", "NOTICE")
 CASES = json.loads((ROOT / "tests/cases.json").read_text(encoding="utf-8"))
 FIELDS = ("original", "normalized", "corporateType", "baseName", "trailing", "position")
@@ -31,6 +32,8 @@ def check_python():
 
     if files("kaisha_name").joinpath("rules.tsv").read_bytes() != RULES.read_bytes():
         raise AssertionError("Installed Python rules differ from shared rules")
+    if files("kaisha_name").joinpath("registered.tsv").read_bytes() != REGISTERED.read_bytes():
+        raise AssertionError("Installed Python registered names differ from shared registered names")
     for name in LEGAL:
         if (ROOT / "python" / name).read_bytes() != (ROOT / name).read_bytes():
             raise AssertionError(f"python/{name} differs from {name}")
@@ -58,9 +61,10 @@ import { deepStrictEqual, throws } from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { analyze } from '@kurashina-design/kaisha-name';
-const [fixtures, rules, root] = process.argv.slice(1);
+const [fixtures, rules, registered, root] = process.argv.slice(1);
 const resource = new URL('rules.tsv', import.meta.resolve('@kurashina-design/kaisha-name'));
 deepStrictEqual(readFileSync(resource), readFileSync(rules));
+deepStrictEqual(readFileSync(new URL('registered.tsv', resource)), readFileSync(registered));
 for (const name of ['LICENSE', 'NOTICE']) {
   deepStrictEqual(readFileSync(new URL(name, resource)), readFileSync(join(root, name)));
 }
@@ -77,7 +81,7 @@ for (const invalid of [null, undefined, 1, true, [], {}, new String('青葉')]) 
         ], cwd=directory, check=True)
         subprocess.run([
             "node", "--input-type=module", "-e", program,
-            str(ROOT / "tests/cases.json"), str(RULES), str(ROOT),
+            str(ROOT / "tests/cases.json"), str(RULES), str(REGISTERED), str(ROOT),
         ], cwd=directory, check=True)
 
 
@@ -86,6 +90,8 @@ def check_java(jar, java):
     with ZipFile(jar) as archive:
         if archive.read("jp/kurashina/kaishaname/rules.tsv") != RULES.read_bytes():
             raise AssertionError("Packaged Java rules differ from shared rules")
+        if archive.read("jp/kurashina/kaishaname/registered.tsv") != REGISTERED.read_bytes():
+            raise AssertionError("Packaged Java registered names differ from shared registered names")
         for name in LEGAL:
             if archive.read(f"META-INF/{name}") != (ROOT / name).read_bytes():
                 raise AssertionError(f"Packaged Java {name} differs from {name}")

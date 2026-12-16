@@ -1,7 +1,10 @@
 // The library's own analysis code with the shared rules, for the browser.
 // The site imports this module as "@kurashina-design/kaisha-name". analyze() is the package API; the rest is for the site.
-import { analyzeWith, parseRules, type Result } from "#kaisha-core";
+import { analyzeWith, applyRegistered, parseRegistered, parseRules, type Result } from "#kaisha-core";
 import rulesText from "../../../spec/rules.tsv?raw";
+import registeredText from "../../../spec/registered.tsv?raw";
+
+const registered = parseRegistered(registeredText);
 
 export type { Position, Result } from "#kaisha-core";
 
@@ -17,5 +20,5 @@ const rules = parseRules(rulesText);
 export const surfaceCount = rules.length;
 
 export function analyze(original: string): Result {
-  return analyzeWith(rules, original);
+  return applyRegistered(registered, analyzeWith(rules, original));
 }

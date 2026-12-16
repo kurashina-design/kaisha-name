@@ -11,7 +11,7 @@ uses: [position, baseName]
 
 A result is clear when all of these hold:
 
-- `position` is `prefix` or `suffix`,
+- `position` is `prefix`, `suffix`, or `middle`,
 - `baseName` is not empty,
 - `trailing` is `null`.
 
