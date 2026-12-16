@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ruleRows, surfaceCount } from "@kurashina-design/kaisha-name";
 import cases from "../../../tests/cases.json";
+import registeredText from "../../../spec/registered.tsv?raw";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -12,8 +13,11 @@ useSeoMeta({
   ogDescription: () => t("hero.description"),
 });
 
+const typeCount = new Set(ruleRows.map((row) => row.corporateType)).size;
+const registeredCount = registeredText.split("\n").filter(Boolean).length;
+
 const stats = computed(() => [
-  { value: String(new Set(ruleRows.map((row) => row.corporateType)).size), label: t("stats.types") },
+  { value: String(typeCount), label: t("stats.types") },
   { value: String(surfaceCount), label: t("stats.surfaces") },
   { value: "3", label: t("stats.languages") },
   { value: String(cases.length), label: t("stats.cases") },
@@ -131,6 +135,35 @@ const categoryIcons: Record<string, string> = {
         </div>
       </dl>
     </UContainer>
+
+    <UPageSection
+      :title="t('data.title')"
+      :description="t('data.description')"
+      :links="[{ label: t('data.rules'), to: localePath('/docs/rules'), trailingIcon: 'i-lucide-arrow-right' }]"
+    >
+      <UPageGrid class="lg:grid-cols-2">
+        <UPageCard
+          icon="i-lucide-scale"
+          :title="t('data.law.title')"
+          :description="t('data.law.description', { types: typeCount })"
+          variant="outline"
+        />
+        <UPageCard
+          icon="i-lucide-database"
+          :title="t('data.registry.title')"
+          :description="t('data.registry.description', { count: registeredCount.toLocaleString('en-US') })"
+          variant="outline"
+        />
+      </UPageGrid>
+      <p class="text-center text-xs text-muted">
+        <a
+          href="https://www.houjin-bangou.nta.go.jp/"
+          target="_blank"
+          rel="noopener"
+          class="hover:underline"
+        >{{ t('data.source') }}</a>
+      </p>
+    </UPageSection>
 
     <UPageSection
       :title="t('features.title')"
