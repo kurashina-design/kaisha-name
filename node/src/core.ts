@@ -78,10 +78,6 @@ export function applyRegistered(entries: ReadonlyMap<string, RegisteredName>, re
         index += step;
       }
       baseName = step === 1 ? trimStart(baseName.slice(index)) : baseName.slice(0, index + 1);
-    } else {
-      const source = trimBoundary(result.original);
-      if (trailing === null) baseName = source;
-      else if (source.endsWith(rest)) baseName = source.slice(0, -rest.length);
     }
     return { ...result, corporateType, position, baseName: trimEnd(baseName), trailing };
   }

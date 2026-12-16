@@ -939,7 +939,23 @@
     "original": "サンエース　株式会社札幌 支店",
     "normalized": "サンエース株式会社札幌 支店",
     "corporateType": "株式会社",
-    "baseName": "サンエース　株式会社札幌",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": "支店",
+    "position": "middle"
+  },
+  {
+    "original": "サンエース㈱札幌",
+    "normalized": "サンエース株式会社札幌",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
+    "trailing": null,
+    "position": "middle"
+  },
+  {
+    "original": "サンエース(株)札幌　支店",
+    "normalized": "サンエース株式会社札幌　支店",
+    "corporateType": "株式会社",
+    "baseName": "サンエース株式会社札幌",
     "trailing": "支店",
     "position": "middle"
   },

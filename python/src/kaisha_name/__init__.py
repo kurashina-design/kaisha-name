@@ -149,12 +149,6 @@ def analyze(original: str) -> Result:
                 index += step
             body = (body[index:].lstrip(_BOUNDARY_SPACE) if step == 1
                     else body[:index + 1].rstrip(_BOUNDARY_SPACE))
-        else:
-            source = original.strip(_BOUNDARY_SPACE)
-            if not trailing:
-                body = source
-            elif source.endswith(name[end:]):
-                body = source[:-len(name[end:])]
         return Result(original, name, corporate_type, body.rstrip(_BOUNDARY_SPACE),
                       trailing or None, position)
     return result

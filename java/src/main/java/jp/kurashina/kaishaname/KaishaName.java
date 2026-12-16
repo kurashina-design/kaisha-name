@@ -87,13 +87,6 @@ public final class KaishaName {
                     index += step;
                 }
                 body = step == 1 ? trimStart(body.substring(index)) : body.substring(0, index + 1);
-            } else {
-                String source = trimBoundary(original);
-                if (trailing.isEmpty()) {
-                    body = source;
-                } else if (source.endsWith(rest)) {
-                    body = source.substring(0, source.length() - rest.length());
-                }
             }
             return new Result(original, name, entry.corporateType, trimEnd(body),
                 trailing.isEmpty() ? null : trailing, entry.position);
