@@ -9,7 +9,7 @@
   "hero": {
     "badge": "Open source by Kurashina Design · Apache-2.0",
     "title": "Tidy Japanese company names",
-    "description": "Turn （株） 青葉商事, ㈱青葉商事 and 青葉商事(株） into one clean form and pull out the legal entity type: 株式会社, 合同会社, 医療法人, 一般社団法人 and more. Same results in Node.js, Python and Java, all offline.",
+    "description": "Turn （株） 青葉商事, ㈱青葉商事 and 青葉商事(株） into one clean form and pull out the legal entity type: 株式会社, 合同会社, 医療法人, 一般社団法人 and more. Same results in Node.js, Python and Java, all offline. Rules based on the law are combined with exceptions collected from the National Tax Agency corporate number data.",
     "examples": "Browse the examples",
     "start": "Get started",
     "demoTitle": "Analyze as you type",
@@ -28,6 +28,20 @@
     "surfaces": "recognized spellings",
     "languages": "languages, same results",
     "cases": "shared test cases"
+  },
+  "data": {
+    "title": "Rules from the law, checked against national data",
+    "description": "Names are analyzed with rules based on the laws that fix the words an entity must use in its name. Registered names the rules cannot split are covered by the corporate number data published by the National Tax Agency.",
+    "law": {
+      "title": "Rules based on the law",
+      "description": "The Companies Act, the cooperative acts, the laws for professional corporations and others were checked on e-Gov for the words they require in names. {types} entity types are recognized, including old character forms such as 株式會社."
+    },
+    "registry": {
+      "title": "National Tax Agency corporate number data",
+      "description": "The rules were checked against about five million registered names, and {count} registered names they cannot split are bundled as exceptions. Names such as 株式会社ライフサービス　司 and サンエース株式会社札幌 come back as registered."
+    },
+    "source": "Source: Corporate Number Publication Site (National Tax Agency). Created by processing the corporate number data (2026-11-30 edition).",
+    "rules": "Analysis rules"
   },
   "features": {
     "title": "What it does",
