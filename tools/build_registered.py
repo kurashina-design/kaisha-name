@@ -19,9 +19,12 @@ for _, display, corporate_type in _RULES:
 
 
 def occurrences(name, corporate_type):
-    return [(i, i + len(display))
-            for display in DISPLAYS[corporate_type]
-            for i in range(len(name)) if name.startswith(display, i)]
+    spans = [(i, i + len(display))
+             for display in DISPLAYS[corporate_type]
+             for i in range(len(name)) if name.startswith(display, i)]
+    # A longer spelling can contain a shorter one: 認定特定非営利活動法人 is one occurrence.
+    return [(start, end) for start, end in spans
+            if not any(s <= start and end <= e and (s, e) != (start, end) for s, e in spans)]
 
 
 def build(source):
