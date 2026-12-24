@@ -1094,5 +1094,37 @@
     "baseName": "青葉会",
     "trailing": "青葉病院",
     "position": "prefix"
+  },
+  {
+    "original": "㈾青葉商会",
+    "normalized": "合資会社青葉商会",
+    "corporateType": "合資会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "青葉商会㈾",
+    "normalized": "青葉商会合資会社",
+    "corporateType": "合資会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "㈴青葉商会",
+    "normalized": "合名会社青葉商会",
+    "corporateType": "合名会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "㈵青葉商会",
+    "normalized": "㈵青葉商会",
+    "corporateType": null,
+    "baseName": "㈵青葉商会",
+    "trailing": null,
+    "position": "none"
   }
 ]
