@@ -982,5 +982,149 @@
     "baseName": "有限会社香港園有限会社",
     "trailing": null,
     "position": "ambiguous"
+  },
+  {
+    "original": "医療法人　社団　青葉会",
+    "normalized": "医療法人社団青葉会",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人 財団青葉会",
+    "normalized": "医療法人財団青葉会",
+    "corporateType": "医療法人財団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "社団医療法人青葉会",
+    "normalized": "社団医療法人青葉会",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "財団医療法人　青葉会",
+    "normalized": "財団医療法人青葉会",
+    "corporateType": "医療法人財団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人（社団）青葉会",
+    "normalized": "医療法人（社団）青葉会",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人(社団)　青葉会",
+    "normalized": "医療法人（社団）青葉会",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "社会医療法人社団青葉会",
+    "normalized": "社会医療法人社団青葉会",
+    "corporateType": "社会医療法人",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "社会医療法人　財団　青葉会",
+    "normalized": "社会医療法人財団青葉会",
+    "corporateType": "社会医療法人",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "特定医療法人社団青葉会",
+    "normalized": "特定医療法人社団青葉会",
+    "corporateType": "特定医療法人",
+    "baseName": "青葉会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "認定特定非営利活動法人青葉の会",
+    "normalized": "認定特定非営利活動法人青葉の会",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉の会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "認定ＮＰＯ法人　青葉の会　本部",
+    "normalized": "認定ＮＰＯ法人青葉の会　本部",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉の会",
+    "trailing": "本部",
+    "position": "prefix"
+  },
+  {
+    "original": "特例認定NPO法人青葉の会",
+    "normalized": "特例認定NPO法人青葉の会",
+    "corporateType": "特定非営利活動法人",
+    "baseName": "青葉の会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人社団",
+    "normalized": "医療法人社団",
+    "corporateType": "医療法人社団",
+    "baseName": "",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "医療法人社団青葉会　青葉病院",
+    "normalized": "医療法人社団青葉会　青葉病院",
+    "corporateType": "医療法人社団",
+    "baseName": "青葉会",
+    "trailing": "青葉病院",
+    "position": "prefix"
+  },
+  {
+    "original": "㈾青葉商会",
+    "normalized": "合資会社青葉商会",
+    "corporateType": "合資会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "青葉商会㈾",
+    "normalized": "青葉商会合資会社",
+    "corporateType": "合資会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "suffix"
+  },
+  {
+    "original": "㈴青葉商会",
+    "normalized": "合名会社青葉商会",
+    "corporateType": "合名会社",
+    "baseName": "青葉商会",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "㈵青葉商会",
+    "normalized": "㈵青葉商会",
+    "corporateType": null,
+    "baseName": "㈵青葉商会",
+    "trailing": null,
+    "position": "none"
   }
 ]
