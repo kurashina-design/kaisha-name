@@ -13,7 +13,7 @@ Call `analyze()` once per name. Keep `original` next to the result when you impo
 
 - `prefix` and `suffix` rows are safe to replace with `normalized`.
 - `none` means no entity type was found. `normalized` is the name with the outer whitespace removed.
-- `ambiguous` means more than one entity type was found. Nothing is changed, so look at these rows yourself.
+- `ambiguous` means the entity type or the end of the trade name is unclear. Send the row for review even if the entity type is known.
 
 When a name is followed by more text, such as an office name in `小林建設株式会社 介護サポート九州`, that text comes back as `trailing`. See [Rules](/docs/rules) for where the split happens.
 

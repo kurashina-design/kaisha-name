@@ -1126,5 +1126,293 @@
     "baseName": "㈵青葉商会",
     "trailing": null,
     "position": "none"
+  },
+  {
+    "original": "株式会社架空青凪支店",
+    "normalized": "株式会社架空青凪支店",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪支店",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪営業所",
+    "normalized": "株式会社架空青凪営業所",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪営業所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪出張所",
+    "normalized": "株式会社架空青凪出張所",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪出張所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪支所",
+    "normalized": "株式会社架空青凪支所",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪支所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪支社",
+    "normalized": "株式会社架空青凪支社",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪支社",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪事業部",
+    "normalized": "株式会社架空青凪事業部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪事業部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪事業本部",
+    "normalized": "株式会社架空青凪事業本部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪事業本部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪物流センター",
+    "normalized": "株式会社架空青凪物流センター",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪物流センター",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪営業部",
+    "normalized": "株式会社架空青凪営業部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪営業部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪企画部",
+    "normalized": "株式会社架空青凪企画部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪企画部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪総務部",
+    "normalized": "株式会社架空青凪総務部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪総務部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪管理部",
+    "normalized": "株式会社架空青凪管理部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪管理部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪販売部",
+    "normalized": "株式会社架空青凪販売部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪販売部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪製造部",
+    "normalized": "株式会社架空青凪製造部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪製造部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪工事部",
+    "normalized": "株式会社架空青凪工事部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪工事部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪開発部",
+    "normalized": "株式会社架空青凪開発部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪開発部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪経営企画室",
+    "normalized": "株式会社架空青凪経営企画室",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪経営企画室",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪健康用品事業本部",
+    "normalized": "株式会社架空青凪健康用品事業本部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪健康用品事業本部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪木工ケアサービス事業部",
+    "normalized": "株式会社架空青凪木工ケアサービス事業部",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪木工ケアサービス事業部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空青凪器械店久留米支店",
+    "normalized": "株式会社架空青凪器械店久留米支店",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪器械店久留米支店",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波福岡営業所",
+    "normalized": "株式会社架空白波福岡営業所",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡営業所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波福岡出張所",
+    "normalized": "株式会社架空白波福岡出張所",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡出張所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波福岡物流センター",
+    "normalized": "株式会社架空白波福岡物流センター",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡物流センター",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波経営企画部",
+    "normalized": "株式会社架空白波経営企画部",
+    "corporateType": "株式会社",
+    "baseName": "架空白波経営企画部",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波経営企画室",
+    "normalized": "株式会社架空白波経営企画室",
+    "corporateType": "株式会社",
+    "baseName": "架空白波経営企画室",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波福岡支所",
+    "normalized": "株式会社架空白波福岡支所",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡支所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波福岡オフィス",
+    "normalized": "株式会社架空白波福岡オフィス",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡オフィス",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社架空白波福岡工場",
+    "normalized": "株式会社架空白波福岡工場",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡工場",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社架空青凪電器本店",
+    "normalized": "株式会社架空青凪電器本店",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪電器本店",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社吉伸事業本部",
+    "normalized": "株式会社吉伸事業本部",
+    "corporateType": "株式会社",
+    "baseName": "吉伸事業本部",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社経営企画部",
+    "normalized": "株式会社経営企画部",
+    "corporateType": "株式会社",
+    "baseName": "経営企画部",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社総務部",
+    "normalized": "株式会社総務部",
+    "corporateType": "株式会社",
+    "baseName": "総務部",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "有限会社物流センター",
+    "normalized": "有限会社物流センター",
+    "corporateType": "有限会社",
+    "baseName": "物流センター",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "（株）架空白波福岡営業所",
+    "normalized": "株式会社架空白波福岡営業所",
+    "corporateType": "株式会社",
+    "baseName": "架空白波福岡営業所",
+    "trailing": null,
+    "position": "ambiguous"
+  },
+  {
+    "original": "株式会社架空白波　福岡営業所",
+    "normalized": "株式会社架空白波　福岡営業所",
+    "corporateType": "株式会社",
+    "baseName": "架空白波",
+    "trailing": "福岡営業所",
+    "position": "prefix"
+  },
+  {
+    "original": "架空青凪営業所株式会社",
+    "normalized": "架空青凪営業所株式会社",
+    "corporateType": "株式会社",
+    "baseName": "架空青凪営業所",
+    "trailing": null,
+    "position": "suffix"
   }
 ]

@@ -9,6 +9,10 @@ __all__ = ["Position", "Result", "analyze"]
 Position = Literal["prefix", "suffix", "middle", "none", "ambiguous"]
 _BOUNDARY_SPACE = "\t\n\v\f\r \u3000"
 _REMOVE_SPACE = str.maketrans("", "", _BOUNDARY_SPACE)
+_BRANCH_ENDINGS = (
+    "支店", "営業所", "出張所", "支所", "支社", "事業部", "事業本部", "物流センター",
+    "営業部", "企画部", "総務部", "管理部", "販売部", "製造部", "工事部", "開発部", "経営企画室",
+)
 
 
 def _parse_rule(line: str) -> list[tuple[str, str, str]]:
@@ -97,7 +101,9 @@ def _analyze_rules(original: str) -> Result:
         surface, display, corporate_type = prefix
         body = name[len(surface):].lstrip(_BOUNDARY_SPACE)
         base_name, trailing = _split_trailing(body)
-        return Result(original, display + body, corporate_type, base_name, trailing, "prefix")
+        position = ("ambiguous" if trailing is None and base_name.endswith(_BRANCH_ENDINGS)
+                    and base_name not in _BRANCH_ENDINGS else "prefix")
+        return Result(original, display + body, corporate_type, base_name, trailing, position)
     if suffix:
         surface, display, corporate_type = suffix
         base_name = name[:-len(surface)].rstrip(_BOUNDARY_SPACE)

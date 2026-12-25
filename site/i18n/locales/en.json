@@ -19,7 +19,7 @@
       "suffix": "The entity type ends the trade name (後株). It is expanded and kept after the name.",
       "middle": "The entity type appears inside a listed registered name. The result keeps the full name.",
       "none": "No entity type found. Only the outer whitespace is trimmed.",
-      "ambiguous": "More than one entity type. The name is left as it is, for a person to check."
+      "ambiguous": "The entity type or end of the trade name is unclear. Send it for review."
     },
     "trailingHint": "The text after the trade name is returned as trailing, often an office or branch name."
   },
@@ -59,7 +59,7 @@
     },
     "ambiguity": {
       "title": "Honest about ambiguity",
-      "description": "When more than one spelling looks like an entity type, the result says ambiguous and changes nothing."
+      "description": "An ambiguous result flags an unclear entity type or trade-name boundary for review."
     },
     "body": {
       "title": "Leaves the name alone",

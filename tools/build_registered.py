@@ -28,7 +28,7 @@ def occurrences(name, corporate_type):
 
 
 def build(source):
-    counts = Counter(dict(A=0, B=0, missing_display=0, uncertain_position=0,
+    counts = Counter(dict(A=0, B=0, C=0, missing_display=0, uncertain_position=0,
                           already_correct=0, collision=0, duplicate=0))
     identities = {}
     excluded = set()
@@ -43,14 +43,17 @@ def build(source):
             name = result.normalized
             expected = COMPANIES.get(row[8])
             corporate_type = expected or result.corporate_type
+            # A known type with ambiguous position is a prefix with an unclear end.
+            c = result.position == "ambiguous" and result.corporate_type is not None
             a = expected is not None and (result.corporate_type != expected
-                or result.position in ("none", "ambiguous") or result.trailing is not None)
+                or result.position == "none" or result.trailing is not None)
             # The ordinary rules only split on whitespace in the prefix branch.
             b = result.position == "prefix" and result.trailing is not None
             counts["A"] += a
             counts["B"] += b
+            counts["C"] += c
             key = name.translate(_REMOVE_SPACE)
-            if a or b:
+            if a or b or c:
                 spans = occurrences(name, corporate_type)
                 if len(spans) != 1:
                     counts["uncertain_position" if spans else "missing_display"] += 1

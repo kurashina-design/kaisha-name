@@ -18,6 +18,8 @@ const result = analyze("青葉商事（株）");
 
 会社名の後ろに事業所名などが続く入力（`小林建設株式会社介護サポート九州`）では、続く部分を `trailing` に返します。`position` は `prefix`、`suffix`、`middle`、`none`、`ambiguous` のいずれかです。文字列以外を渡すと `TypeError` を投げます。Node.js 22 以降に対応します。
 
+`ambiguous` は法人格を決められない場合と、前株で商号の終わりを決められない場合に返ります。後者は `corporateType` を保持します。
+
 登記名の例外一覧で法人格が名前の途中にある場合は `middle` を返し、`baseName` に法人格を含む名前全体を残します。
 
 変換仕様、Java 版と Python 版は [GitHub リポジトリ](https://github.com/kurashina-design/kaisha-name) を参照してください。

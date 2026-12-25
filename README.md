@@ -68,10 +68,12 @@ print(result.position)        # prefix
 | --- | --- |
 | `original` | 元の入力 |
 | `normalized` | 法人格を正式名に展開し、元の位置に置いた名前 |
-| `corporateType` | 法人格。見つからないとき、曖昧なときは null |
+| `corporateType` | 法人格。見つからないか1つに決められない場合は null |
 | `baseName` | 法人格を除いた名前。`middle` では法人格を含む名前全体 |
 | `trailing` | 商号の後ろに続く部分。`小林建設株式会社介護サポート九州` の `介護サポート九州` など。事業所名や支店名であることが多いが、意味は判定しない。ない場合は null |
 | `position` | `prefix`（前株）、`suffix`（後株）、`middle`（一覧にある登記名の途中）、`none`、`ambiguous` |
+
+`ambiguous` は、法人格が決められない場合と、前株で商号の終わりが決められない場合に返ります。後者は法人格を保持します。どちらも人による確認の候補です。
 
 Python では `corporate_type`・`base_name`、Java ではゲッターと列挙型 `Position` を使います。
 `trailing` を区切る規則とその根拠は[変換仕様](spec/normalization.md)にあります。区切りを使わない場合は `normalized` を使ってください。
