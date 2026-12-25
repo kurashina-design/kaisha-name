@@ -14,7 +14,7 @@
 <dependency>
   <groupId>jp.kurashina</groupId>
   <artifactId>kaisha-name</artifactId>
-  <version>0.4.0</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 
@@ -105,14 +105,14 @@ Python では `corporate_type`・`base_name`、Java ではゲッターと列挙�
 
 ```sh
 mvn -f java/pom.xml verify
-python3 tests/check.py java java/target/kaisha-name-0.4.0.jar
+python3 tests/check.py java java/target/kaisha-name-0.5.0.jar
 
 (cd node && npm ci && npm pack)
-python3 tests/check.py node node/kurashina-design-kaisha-name-0.4.0.tgz
+python3 tests/check.py node node/kurashina-design-kaisha-name-0.5.0.tgz
 
 python3 -m venv .venv
 .venv/bin/python -m pip wheel --no-deps ./python -w dist
-.venv/bin/python -m pip install --no-deps dist/kaisha_name-0.4.0-py3-none-any.whl
+.venv/bin/python -m pip install --no-deps dist/kaisha_name-0.5.0-py3-none-any.whl
 .venv/bin/python tests/check.py python
 ```
 
