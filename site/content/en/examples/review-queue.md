@@ -15,7 +15,7 @@ A result is clear when all of these hold:
 - `baseName` is not empty,
 - `trailing` is `null`.
 
-Everything else goes to a person: `none` (no entity type), `ambiguous` (more than one entity type), an entity type alone such as `株式会社`, and a name followed by more text such as `小林建設株式会社介護サポート九州`. A non-null `trailing` means the trade name was split by the [rules](/docs/rules), which involves inference.
+Everything else goes to a person: `none` (no entity type), `ambiguous` (the entity type or end of the trade name is unclear), an entity type alone such as `株式会社`, and a name followed by more text such as `小林建設株式会社介護サポート九州`. A non-null `trailing` means the trade name was split by the [rules](/docs/rules), which involves inference.
 
 ## In each language
 

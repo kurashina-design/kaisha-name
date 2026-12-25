@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -15,6 +16,9 @@ import java.util.Objects;
 
 /** Normalizes Japanese corporate names and extracts a corporate type. */
 public final class KaishaName {
+    private static final List<String> BRANCH_ENDINGS = Arrays.asList(
+        "支店", "営業所", "出張所", "支所", "支社", "事業部", "事業本部", "物流センター",
+        "営業部", "企画部", "総務部", "管理部", "販売部", "製造部", "工事部", "開発部", "経営企画室");
     private static final String BOUNDARY_SPACE = "\t\n\u000B\f\r \u3000";
     // In a registered trade name, a space may separate only words written in romaji
     // (guidance of the Ministry of Justice).
@@ -111,8 +115,10 @@ public final class KaishaName {
             int[] split = findTrailingSplit(body);
             String baseName = split == null ? body : body.substring(0, split[0]);
             String trailing = split == null ? null : body.substring(split[1]);
+            Position position = trailing == null && !BRANCH_ENDINGS.contains(baseName)
+                && BRANCH_ENDINGS.stream().anyMatch(baseName::endsWith) ? Position.AMBIGUOUS : Position.PREFIX;
             return new Result(original, prefix.display + body, prefix.corporateType, baseName, trailing,
-                Position.PREFIX);
+                position);
         }
         if (suffix != null) {
             String baseName = trimEnd(name.substring(0, name.length() - suffix.surface.length()));

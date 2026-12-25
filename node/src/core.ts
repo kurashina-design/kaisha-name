@@ -38,6 +38,10 @@ export function parseRules(text: string): Rule[] {
 
 const boundarySpace = /^[\u0009-\u000D \u3000]$/;
 const allBoundarySpace = /[\u0009-\u000D \u3000]/g;
+const branchEndings = [
+  "支店", "営業所", "出張所", "支所", "支社", "事業部", "事業本部", "物流センター",
+  "営業部", "企画部", "総務部", "管理部", "販売部", "製造部", "工事部", "開発部", "経営企画室",
+];
 
 interface RegisteredName {
   corporateType: string;
@@ -162,8 +166,10 @@ export function analyzeWith(rules: readonly Rule[], original: string): Result {
   if (prefix) {
     const body = trimStart(name.slice(prefix.surface.length));
     const [baseName, trailing] = splitTrailing(body);
+    const position = trailing === null && !branchEndings.includes(baseName)
+      && branchEndings.some((ending) => baseName.endsWith(ending)) ? "ambiguous" : "prefix";
     return { original, normalized: prefix.display + body, corporateType: prefix.corporateType,
-      baseName, trailing, position: "prefix" };
+      baseName, trailing, position };
   }
   if (suffix) {
     const baseName = trimEnd(name.slice(0, -suffix.surface.length));
