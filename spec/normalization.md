@@ -70,7 +70,7 @@ cp spec/registered.tsv python/src/kaisha_name/registered.tsv
 | 青葉商事（株） | 青葉商事株式会社 | 株式会社 | 青葉商事 | null | suffix |
 | 医療法人社団 青葉会 | 医療法人社団青葉会 | 医療法人社団 | 青葉会 | null | prefix |
 | （株）青葉（同） | （株）青葉（同） | null | （株）青葉（同） | null | ambiguous |
-| （株）いうら福岡営業所 | 株式会社いうら福岡営業所 | 株式会社 | いうら福岡営業所 | null | ambiguous |
+| （株）青葉福岡営業所 | 株式会社青葉福岡営業所 | 株式会社 | 青葉福岡営業所 | null | ambiguous |
 | 株式会社吉伸事業本部 | 株式会社吉伸事業本部 | 株式会社 | 吉伸事業本部 | null | prefix |
 | ＮＰＯ法人 青葉 | ＮＰＯ法人青葉 | 特定非営利活動法人 | 青葉 | null | prefix |
 | 株式会社 Blue Field | 株式会社Blue Field | 株式会社 | Blue Field | null | prefix |

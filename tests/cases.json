@@ -1264,98 +1264,98 @@
     "position": "ambiguous"
   },
   {
-    "original": "株式会社モルテン健康用品事業本部",
-    "normalized": "株式会社モルテン健康用品事業本部",
+    "original": "株式会社架空青凪健康用品事業本部",
+    "normalized": "株式会社架空青凪健康用品事業本部",
     "corporateType": "株式会社",
-    "baseName": "モルテン健康用品事業本部",
+    "baseName": "架空青凪健康用品事業本部",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社旭木工ケアサービス事業部",
-    "normalized": "株式会社旭木工ケアサービス事業部",
+    "original": "株式会社架空青凪木工ケアサービス事業部",
+    "normalized": "株式会社架空青凪木工ケアサービス事業部",
     "corporateType": "株式会社",
-    "baseName": "旭木工ケアサービス事業部",
+    "baseName": "架空青凪木工ケアサービス事業部",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社東京ダイヨー器械店久留米支店",
-    "normalized": "株式会社東京ダイヨー器械店久留米支店",
+    "original": "株式会社架空青凪器械店久留米支店",
+    "normalized": "株式会社架空青凪器械店久留米支店",
     "corporateType": "株式会社",
-    "baseName": "東京ダイヨー器械店久留米支店",
+    "baseName": "架空青凪器械店久留米支店",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら福岡営業所",
-    "normalized": "株式会社いうら福岡営業所",
+    "original": "株式会社架空白波福岡営業所",
+    "normalized": "株式会社架空白波福岡営業所",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡営業所",
+    "baseName": "架空白波福岡営業所",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら福岡出張所",
-    "normalized": "株式会社いうら福岡出張所",
+    "original": "株式会社架空白波福岡出張所",
+    "normalized": "株式会社架空白波福岡出張所",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡出張所",
+    "baseName": "架空白波福岡出張所",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら福岡物流センター",
-    "normalized": "株式会社いうら福岡物流センター",
+    "original": "株式会社架空白波福岡物流センター",
+    "normalized": "株式会社架空白波福岡物流センター",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡物流センター",
+    "baseName": "架空白波福岡物流センター",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら経営企画部",
-    "normalized": "株式会社いうら経営企画部",
+    "original": "株式会社架空白波経営企画部",
+    "normalized": "株式会社架空白波経営企画部",
     "corporateType": "株式会社",
-    "baseName": "いうら経営企画部",
+    "baseName": "架空白波経営企画部",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら経営企画室",
-    "normalized": "株式会社いうら経営企画室",
+    "original": "株式会社架空白波経営企画室",
+    "normalized": "株式会社架空白波経営企画室",
     "corporateType": "株式会社",
-    "baseName": "いうら経営企画室",
+    "baseName": "架空白波経営企画室",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら福岡支所",
-    "normalized": "株式会社いうら福岡支所",
+    "original": "株式会社架空白波福岡支所",
+    "normalized": "株式会社架空白波福岡支所",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡支所",
+    "baseName": "架空白波福岡支所",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら福岡オフィス",
-    "normalized": "株式会社いうら福岡オフィス",
+    "original": "株式会社架空白波福岡オフィス",
+    "normalized": "株式会社架空白波福岡オフィス",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡オフィス",
+    "baseName": "架空白波福岡オフィス",
     "trailing": null,
     "position": "prefix"
   },
   {
-    "original": "株式会社いうら福岡工場",
-    "normalized": "株式会社いうら福岡工場",
+    "original": "株式会社架空白波福岡工場",
+    "normalized": "株式会社架空白波福岡工場",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡工場",
+    "baseName": "架空白波福岡工場",
     "trailing": null,
     "position": "prefix"
   },
   {
-    "original": "株式会社ヤマダデンキベスト電器本店",
-    "normalized": "株式会社ヤマダデンキベスト電器本店",
+    "original": "株式会社架空青凪電器本店",
+    "normalized": "株式会社架空青凪電器本店",
     "corporateType": "株式会社",
-    "baseName": "ヤマダデンキベスト電器本店",
+    "baseName": "架空青凪電器本店",
     "trailing": null,
     "position": "prefix"
   },
@@ -1392,18 +1392,18 @@
     "position": "prefix"
   },
   {
-    "original": "（株）いうら福岡営業所",
-    "normalized": "株式会社いうら福岡営業所",
+    "original": "（株）架空白波福岡営業所",
+    "normalized": "株式会社架空白波福岡営業所",
     "corporateType": "株式会社",
-    "baseName": "いうら福岡営業所",
+    "baseName": "架空白波福岡営業所",
     "trailing": null,
     "position": "ambiguous"
   },
   {
-    "original": "株式会社いうら　福岡営業所",
-    "normalized": "株式会社いうら　福岡営業所",
+    "original": "株式会社架空白波　福岡営業所",
+    "normalized": "株式会社架空白波　福岡営業所",
     "corporateType": "株式会社",
-    "baseName": "いうら",
+    "baseName": "架空白波",
     "trailing": "福岡営業所",
     "position": "prefix"
   },
