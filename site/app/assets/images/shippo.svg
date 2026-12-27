@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <!-- One tile of shippo, the seven treasures pattern: circles that each overlap their four neighbors by a quarter. -->
+  <g fill="none" stroke="#000">
+    <circle cx="28" cy="28" r="28"/>
+    <circle r="28"/>
+    <circle cx="56" r="28"/>
+    <circle cy="56" r="28"/>
+    <circle cx="56" cy="56" r="28"/>
+  </g>
+</svg>
