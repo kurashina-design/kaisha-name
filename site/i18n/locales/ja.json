@@ -1,5 +1,6 @@
 {
   "nav": {
+    "searchPlaceholder": "ドキュメントと使用例を検索",
     "docs": "ドキュメント",
     "examples": "使用例",
     "github": "GitHub リポジトリ",
@@ -108,9 +109,14 @@
     "toc": "このページの内容"
   },
   "footer": {
-    "by": "オープンソースプロジェクト by",
-    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design) · Apache-2.0",
-    "builtWith": "{nuxt}、{ui}、{content} で作っています。"
+    "label": "フッター",
+    "about": "kaisha-name は Kurashina\u00a0Design のオープンソース（Apache-2.0）",
+    "read": "読む",
+    "gettingStarted": "はじめに",
+    "rules": "判定のルール",
+    "install": "入手する",
+    "connect": "つながる",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design)"
   },
   "notFound": "ページが見つかりません"
 }

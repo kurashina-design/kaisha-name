@@ -1,5 +1,6 @@
 {
   "nav": {
+    "searchPlaceholder": "Search docs and examples",
     "docs": "Docs",
     "examples": "Examples",
     "github": "GitHub repository",
@@ -108,9 +109,14 @@
     "toc": "On this page"
   },
   "footer": {
-    "by": "An open source project by",
-    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design) · Apache-2.0",
-    "builtWith": "Built with {nuxt}, {ui} and {content}."
+    "label": "Footer",
+    "about": "kaisha-name is open source by Kurashina\u00a0Design (Apache-2.0)",
+    "read": "Read",
+    "gettingStarted": "Getting started",
+    "rules": "Rules",
+    "install": "Install",
+    "connect": "Connect",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design)"
   },
   "notFound": "Page not found"
 }
