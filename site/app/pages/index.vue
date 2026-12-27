@@ -92,7 +92,7 @@ const categoryIcons: Record<string, string> = {
   <div>
     <div class="relative overflow-hidden">
       <div
-        class="hero-grid pointer-events-none absolute inset-0 -z-10"
+        class="hero-shippo pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       />
       <UPageHero

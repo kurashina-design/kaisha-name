@@ -36,11 +36,12 @@ main table td:first-child {
   animation: demo-changed 1.2s ease-out;
 }
 
-/* The faint grid behind the hero. */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--ui-border) 70%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--ui-border) 70%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+/* A faint shippo (seven treasures) pattern behind the hero. Its arcs echo the parentheses in the logo.
+   The pattern is a mask, so its color follows the light and dark themes. */
+.hero-shippo {
+  background-color: var(--ui-border);
+  mask-image: url("../images/shippo.svg"), radial-gradient(ellipse at top, black 30%, transparent 75%);
+  mask-size: 56px 56px, 100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
 }
