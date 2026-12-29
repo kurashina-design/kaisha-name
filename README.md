@@ -91,7 +91,7 @@ Python では `corporate_type`・`base_name`、Java ではゲッターと列挙�
 ## 変換仕様
 
 [変換仕様と入出力例](spec/normalization.md)に、空白の範囲、最長一致、両端一致、空入力の扱いを記載しています。
-全角・半角は変えません。そろえたいときは、先に Unicode の NFKC をかけてください。3言語とも標準の機能（Java `Normalizer.normalize(s, Normalizer.Form.NFKC)`、Node.js `s.normalize("NFKC")`、Python `unicodedata.normalize("NFKC", s)`）で同じ結果になり、判定も変わりません。
+全角・半角は変えません。そろえたいときは、先に Unicode の NFKC をかけてください。3言語とも標準の機能（Java `Normalizer.normalize(s, Normalizer.Form.NFKC)`、Node.js `s.normalize("NFKC")`、Python `unicodedata.normalize("NFKC", s)`）で同じ結果になります。法人格の表記と登記名の例外一覧は、NFKC をかけた後の形にも一致します。ただし、`①` が `1` になるなど別の文字に変わると、前株の商号を区切る位置が変わることがあります。
 [法人格ルール](spec/rules.tsv)、[登記名の例外一覧](spec/registered.tsv)、[共通テストデータ](tests/cases.json)は3言語で共通です。
 
 例外一覧の出典は [国税庁法人番号公表サイト（国税庁）](https://www.houjin-bangou.nta.go.jp/) です。国税庁法人番号公表サイトの法人番号データ（2026-11-30版）を加工して作成し、[公共データ利用規約（第1.0版）](https://www.houjin-bangou.nta.go.jp/riyokiyaku/)に従って利用しています。

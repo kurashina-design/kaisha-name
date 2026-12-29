@@ -1414,5 +1414,61 @@
     "baseName": "架空青凪営業所",
     "trailing": null,
     "position": "suffix"
+  },
+  {
+    "original": "あべ合同会社ＺＥＲＯ",
+    "normalized": "あべ合同会社ＺＥＲＯ",
+    "corporateType": "合同会社",
+    "baseName": "あべ合同会社ＺＥＲＯ",
+    "trailing": null,
+    "position": "middle"
+  },
+  {
+    "original": "あべ合同会社ZERO",
+    "normalized": "あべ合同会社ZERO",
+    "corporateType": "合同会社",
+    "baseName": "あべ合同会社ZERO",
+    "trailing": null,
+    "position": "middle"
+  },
+  {
+    "original": "あべ（同）ZERO　支店",
+    "normalized": "あべ合同会社ZERO　支店",
+    "corporateType": "合同会社",
+    "baseName": "あべ合同会社ZERO",
+    "trailing": "支店",
+    "position": "middle"
+  },
+  {
+    "original": "合同会社Ａｋ　日本モータース",
+    "normalized": "合同会社Ａｋ　日本モータース",
+    "corporateType": "合同会社",
+    "baseName": "Ａｋ　日本モータース",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "合同会社 Ak 日本ﾓｰﾀｰｽ",
+    "normalized": "合同会社Ak 日本ﾓｰﾀｰｽ",
+    "corporateType": "合同会社",
+    "baseName": "Ak 日本ﾓｰﾀｰｽ",
+    "trailing": null,
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社① A",
+    "normalized": "株式会社① A",
+    "corporateType": "株式会社",
+    "baseName": "①",
+    "trailing": "A",
+    "position": "prefix"
+  },
+  {
+    "original": "株式会社1 A",
+    "normalized": "株式会社1 A",
+    "corporateType": "株式会社",
+    "baseName": "1 A",
+    "trailing": null,
+    "position": "prefix"
   }
 ]

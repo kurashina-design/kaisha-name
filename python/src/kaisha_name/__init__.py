@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from importlib.resources import files
 from typing import Literal
+import unicodedata
 
 __all__ = ["Position", "Result", "analyze"]
 
@@ -121,14 +122,19 @@ def _analyze_rules(original: str) -> Result:
     return Result(original, name, None, name, None, "none")
 
 
+def _registered_key(value: str) -> str:
+    """登記名の照合用のキー。全角・半角などの互換文字と空白の違いを除く。"""
+    return unicodedata.normalize("NFKC", value).translate(_REMOVE_SPACE)
+
+
 def _load_registered():
     registered = {}
     for line in files(__package__).joinpath("registered.tsv").read_text(encoding="utf-8").split("\n"):
         if not line:
             continue
         name, corporate_type, position, base = line.split("\t")
-        key = name.translate(_REMOVE_SPACE)
-        registered[key] = corporate_type, position, len(key) - len(base.translate(_REMOVE_SPACE))
+        key = _registered_key(name)
+        registered[key] = corporate_type, position, len(key) - len(_registered_key(base))
     return registered
 
 
@@ -142,7 +148,7 @@ def analyze(original: str) -> Result:
     for end in range(len(name), -1, -1):
         if end != len(name) and name[end] not in _BOUNDARY_SPACE:
             continue
-        match = _REGISTERED.get(name[:end].translate(_REMOVE_SPACE))
+        match = _REGISTERED.get(_registered_key(name[:end]))
         if match is None:
             continue
         corporate_type, position, width = match
@@ -150,8 +156,8 @@ def analyze(original: str) -> Result:
         if position != "middle":
             step = 1 if position == "prefix" else -1
             index = 0 if step == 1 else len(body) - 1
-            while width:
-                width -= body[index] not in _BOUNDARY_SPACE
+            while width > 0:
+                width -= len(_registered_key(body[index]))
                 index += step
             body = (body[index:].lstrip(_BOUNDARY_SPACE) if step == 1
                     else body[:index + 1].rstrip(_BOUNDARY_SPACE))
