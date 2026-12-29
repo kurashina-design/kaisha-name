@@ -49,6 +49,11 @@ interface RegisteredName {
   width: number;
 }
 
+/** Key for matching registered names: ignores spaces and compatibility forms such as full-width letters. */
+function registeredKey(value: string): string {
+  return value.normalize("NFKC").replace(allBoundarySpace, "");
+}
+
 export function parseRegistered(text: string): ReadonlyMap<string, RegisteredName> {
   const entries = new Map<string, RegisteredName>();
   for (const line of text.split("\n")) {
@@ -58,8 +63,8 @@ export function parseRegistered(text: string): ReadonlyMap<string, RegisteredNam
         || (position !== "prefix" && position !== "suffix" && position !== "middle")) {
       throw new Error("Invalid registered name entry");
     }
-    const key = name.replace(allBoundarySpace, "");
-    entries.set(key, { corporateType, position, width: key.length - base.replace(allBoundarySpace, "").length });
+    const key = registeredKey(name);
+    entries.set(key, { corporateType, position, width: key.length - registeredKey(base).length });
   }
   return entries;
 }
@@ -68,7 +73,7 @@ export function applyRegistered(entries: ReadonlyMap<string, RegisteredName>, re
   const name = result.normalized;
   for (let end = name.length; end >= 0; end--) {
     if (end !== name.length && !isSpace(name.charAt(end))) continue;
-    const entry = entries.get(name.slice(0, end).replace(allBoundarySpace, ""));
+    const entry = entries.get(registeredKey(name.slice(0, end)));
     if (!entry) continue;
     let { corporateType, position, width } = entry;
     let baseName = name.slice(0, end);
@@ -78,7 +83,7 @@ export function applyRegistered(entries: ReadonlyMap<string, RegisteredName>, re
       const step = position === "prefix" ? 1 : -1;
       let index = step === 1 ? 0 : baseName.length - 1;
       while (width > 0) {
-        if (!isSpace(baseName.charAt(index))) width--;
+        width -= registeredKey(baseName.charAt(index)).length;
         index += step;
       }
       baseName = step === 1 ? trimStart(baseName.slice(index)) : baseName.slice(0, index + 1);

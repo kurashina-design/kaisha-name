@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -74,7 +75,7 @@ public final class KaishaName {
                 continue;
             }
             String body = name.substring(0, end);
-            RegisteredName entry = REGISTERED.get(withoutSpaces(body));
+            RegisteredName entry = REGISTERED.get(registeredKey(body));
             if (entry == null) {
                 continue;
             }
@@ -85,9 +86,7 @@ public final class KaishaName {
                 int index = step == 1 ? 0 : body.length() - 1;
                 int width = entry.width;
                 while (width > 0) {
-                    if (!isSpace(body.charAt(index))) {
-                        width--;
-                    }
+                    width -= registeredKey(body.substring(index, index + 1)).length();
                     index += step;
                 }
                 body = step == 1 ? trimStart(body.substring(index)) : body.substring(0, index + 1);
@@ -198,11 +197,13 @@ public final class KaishaName {
         return BOUNDARY_SPACE.indexOf(c) >= 0;
     }
 
-    private static String withoutSpaces(String value) {
-        StringBuilder key = new StringBuilder(value.length());
-        for (int i = 0; i < value.length(); i++) {
-            if (!isSpace(value.charAt(i))) {
-                key.append(value.charAt(i));
+    /** Key for matching registered names: ignores spaces and compatibility forms such as full-width letters. */
+    private static String registeredKey(String value) {
+        String folded = Normalizer.normalize(value, Normalizer.Form.NFKC);
+        StringBuilder key = new StringBuilder(folded.length());
+        for (int i = 0; i < folded.length(); i++) {
+            if (!isSpace(folded.charAt(i))) {
+                key.append(folded.charAt(i));
             }
         }
         return key.toString();
@@ -218,9 +219,9 @@ public final class KaishaName {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] fields = line.split("\t", -1);
-                String key = withoutSpaces(fields[0]);
+                String key = registeredKey(fields[0]);
                 entries.put(key, new RegisteredName(fields[1], Position.valueOf(fields[2].toUpperCase(java.util.Locale.ROOT)),
-                    key.length() - withoutSpaces(fields[3]).length()));
+                    key.length() - registeredKey(fields[3]).length()));
             }
         } catch (IOException exception) {
             throw new IllegalStateException("Cannot load registered names", exception);

@@ -23,8 +23,8 @@ class BuildRegisteredTest(unittest.TestCase):
             ).encode()
             self.assertEqual(output.read_bytes(), expected)
             self.assertEqual(subprocess.check_output(command, encoding="utf-8"), log)
-            for line in ("A: 7", "B: 2", "C: 2", "missing_display: 1", "法人格の位置が決まらない: 2",
-                         "collision: 1", "duplicate: 1", "registered: 5"):
+            for line in ("A: 8", "B: 2", "C: 2", "missing_display: 1", "法人格の位置が決まらない: 2",
+                         "collision: 2", "duplicate: 1", "registered: 5"):
                 self.assertIn(line, log.splitlines())
             self.assertEqual(output.read_bytes(), expected)
 

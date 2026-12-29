@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python/src"))
-from kaisha_name import _analyze_rules, _BOUNDARY_SPACE, _REMOVE_SPACE, _RULES
+from kaisha_name import _analyze_rules, _BOUNDARY_SPACE, _registered_key, _RULES
 
 COMPANIES = dict(zip(("301", "302", "303", "304", "305"),
                      ("株式会社", "有限会社", "合名会社", "合資会社", "合同会社")))
@@ -52,7 +52,7 @@ def build(source):
             counts["A"] += a
             counts["B"] += b
             counts["C"] += c
-            key = name.translate(_REMOVE_SPACE)
+            key = _registered_key(name)
             if a or b or c:
                 spans = occurrences(name, corporate_type)
                 if len(spans) != 1:
@@ -87,7 +87,7 @@ def build(source):
 
     entries = []
     for entry in sorted(candidates):
-        if entry[0].translate(_REMOVE_SPACE) in excluded:
+        if _registered_key(entry[0]) in excluded:
             counts["collision"] += 1
         else:
             entries.append(entry)
